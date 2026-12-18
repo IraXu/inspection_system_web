@@ -6,576 +6,1715 @@
 <title>智慧巡检管理系统 · 用户使用手册</title>
 <style>
   :root {
-    --primary: #2563eb;
-    --primary-2: #3b82f6;
-    --primary-soft: #eff6ff;
-    --primary-border: #bfdbfe;
-    --grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #60a5fa 100%);
-    --bg: #f4f6fb;
-    --card: #ffffff;
-    --text: #111827;
-    --text-2: #4b5563;
-    --text-3: #9aa3af;
-    --border: #e6e9f0;
-    --shadow-sm: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
-    --shadow-md: 0 6px 22px rgba(16,24,40,.07);
-    --radius: 18px;
+    --paper: #fcfeff;
+    --sky: #e2f6ff;
+    --frame: #e7f7ff;
+    --frame-2: #ebf7ff;
+    --ink: #080d12;
+    --body: #3b4043;
+    --muted: #66737e;
+    --line: #e6edf3;
+    --line-2: rgba(0, 15, 30, .08);
+    --blue: #00a2ff;
+    --link: #1b81ff;
+    --amber: #ffc658;
+    --marker: #ffe08a;
+    --lilac: #f0ebff;
+    --pink: #ffedf3;
+    --mint: #e7f8ef;
+    --cream: #fff5dc;
+    --dark: #1a1d21;
+    --dark-text: #f2f8ff;
+    --dark-muted: #dcecff;
+    --r-card: 24px;
+    --r-panel: 28px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font: "ui-rounded", "SF Pro Rounded", "Hiragino Maru Gothic ProN", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.75;
+    font-family: var(--font);
+    background: var(--sky);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
-    letter-spacing: .1px;
+    letter-spacing: .01em;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection { background: rgba(0, 162, 255, .2); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px;
+  }
+  button { font-family: inherit; }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mark { display: block; width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; border-radius: 10px; }
+  .mark.sm { width: 44px; height: 44px; border-radius: 11px; }
+
+  .progress {
+    position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 120;
+    background: var(--blue); transform-origin: 0 50%; transform: scaleX(0);
   }
 
-  /* ===== 顶部 Banner ===== */
-  .hero {
-    background:
-      radial-gradient(900px 460px at 86% -18%, rgba(255,255,255,.38), transparent 62%),
-      linear-gradient(120deg, #1a73e8 0%, #3f96ff 50%, #74baff 100%);
-    color: #fff;
-    padding: 64px 40px 62px;
-    position: relative;
+  /* ===== 顶部导航（参考文档站结构） ===== */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(252, 254, 255, .94);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 24px;
+    height: 76px; display: flex; align-items: center; gap: 28px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .brand-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+  .brand-pill {
+    font-size: 11px; font-weight: 700; color: var(--ink);
+    background: var(--amber); border-radius: 7px; padding: 3px 7px;
+    transform: rotate(-3deg); letter-spacing: .02em;
+  }
+  .top-nav { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+  .top-nav a {
+    padding: 8px 12px; border-radius: 8px; text-decoration: none;
+    font-size: 14px; color: #24292f; letter-spacing: .02em;
+    transition: background .15s ease, font-weight .15s ease;
+  }
+  .top-nav a:hover { background: #f6f8fa; font-weight: 700; }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .ver-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 4px 10px; border-radius: 999px; background: var(--frame); }
+  .icon-btn {
+    width: 40px; height: 40px; border: none; border-radius: 10px;
+    background: transparent; color: #424a53; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .15s ease, color .15s ease;
+  }
+  .icon-btn:hover { background: rgba(0, 0, 0, .05); color: var(--ink); }
+  .icon-btn .ic { width: 21px; height: 21px; }
+  .menu-btn { display: none; }
+
+  /* ===== 纸张主体 ===== */
+  .sheet {
+    position: relative; z-index: 1;
+    background: var(--paper);
+    border-radius: 0 0 56px 56px;
+    overflow: clip;
+    box-shadow: 0 46px 90px -48px rgba(15, 48, 94, .5);
+  }
+  .docs {
+    max-width: 1280px; margin: 0 auto; padding: 34px 24px 24px;
+    display: grid; grid-template-columns: 248px minmax(0, 1fr) 200px;
+    align-items: stretch;
+  }
+
+  /* ===== 左侧导航（参考 Sparkle Design） ===== */
+  .sidebar { padding-right: 24px; min-width: 0; }
+  .side-inner { position: sticky; top: 104px; max-height: calc(100vh - 124px); overflow-y: auto; scrollbar-width: thin; padding-bottom: 24px; }
+  .side-group + .side-group { margin-top: 26px; }
+  .side-title { font-size: 17px; font-weight: 700; color: #24292f; letter-spacing: .03em; padding: 0 12px 8px; }
+  .sidebar a,
+  .mobile-menu-body a {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 12px; border-radius: 8px; text-decoration: none;
+    font-size: 14px; line-height: 1.5; color: #424a53; letter-spacing: .01em;
+    transition: background .15s ease, color .15s ease;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sidebar a:hover,
+  .mobile-menu-body a:hover { background: #f6f8fa; color: var(--ink); }
+  .side-no { font-family: var(--mono); font-size: 10.5px; color: #8b97a3; flex-shrink: 0; }
+  .sidebar a.active,
+  .mobile-menu-body a.active { background: var(--frame); color: #0b6bcb; font-weight: 700; }
+  .sidebar a.active .side-no { color: var(--blue); }
+  .side-children { margin: 2px 0 4px 18px; padding-left: 12px; border-left: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+  .side-children a { font-size: 13px; padding: 6px 10px; color: #6a7681; }
+  .side-children a.active { background: var(--frame); color: #0b6bcb; }
+
+  /* ===== 正文列 ===== */
+  .content { min-width: 0; padding: 0 24px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 700; color: var(--blue);
+    letter-spacing: .03em; text-transform: uppercase;
+  }
+  .swirl { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  .page-head { padding-bottom: 8px; }
+  .page-head h1 {
+    font-size: clamp(36px, 4.4vw, 50px); font-weight: 700; line-height: 1.2;
+    letter-spacing: -.03em; margin: 10px 0 14px; color: var(--ink);
+  }
+  .page-sub { font-size: 17px; line-height: 1.8; color: var(--body); max-width: 680px; }
+  .page-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .meta-pill {
+    display: inline-flex; align-items: center; padding: 6px 12px;
+    border-radius: 999px; background: #f1f5f8; color: #3b4043;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+  }
+  .meta-pill.ink { background: var(--ink); color: #fff; font-family: var(--mono); font-weight: 700; }
+
+  /* 入口面板 */
+  .cover {
+    position: relative; margin-top: 30px; padding: 28px;
+    background: var(--frame-2); border-radius: var(--r-panel);
     overflow: hidden;
   }
-  .hero .glow {
-    position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,.30), transparent 62%);
-    filter: blur(30px); pointer-events: none;
+  .cover-head { position: relative; z-index: 1; max-width: 520px; }
+  .sticker {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .02em;
+    padding: 4px 10px; border-radius: 8px; color: var(--ink);
+    background: var(--amber); transform: rotate(-2deg);
+    box-shadow: 0 2px 0 rgba(8, 13, 18, .08);
   }
-  .hero::after {
-    content:""; position:absolute; left:0; right:0; bottom:0; height:48px; pointer-events:none;
-    background: linear-gradient(to top, var(--bg), rgba(244,246,251,0));
-  }
-  .hero-inner { max-width: 1150px; margin: 0 auto; position: relative; z-index: 1; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 9px;
-    background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.35);
-    border-radius: 999px; font-size: 13px; padding: 6px 18px; margin-bottom: 20px;
-    letter-spacing: .5px; font-weight: 500; color: #fff;
-  }
-  .hero-badge .dot { width:8px; height:8px; border-radius:50%; background:#7CFFB2; box-shadow:0 0 0 4px rgba(124,255,178,.22); }
-  .hero h1 { font-size: 46px; font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; color:#fff; }
-  .hero .hero-sub { font-size: 16px; color: rgba(255,255,255,.95); max-width: 760px; line-height: 1.75; }
-  .hero-meta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
-  .hero-meta .chip {
+  .cover h2 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; margin: 12px 0 8px; }
+  .cover-head p { font-size: 14.5px; color: #4b5a66; line-height: 1.7; margin: 0; }
+  .entries { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+  .entry {
     display: flex; align-items: center; gap: 12px;
-    min-width: 250px;
-    background: #fff; border-radius: 16px; padding: 12px 20px 12px 14px;
-    color: inherit; text-decoration: none; cursor: pointer;
-    box-shadow: 0 12px 26px rgba(12,68,190,.16);
-    transition: transform .2s ease, box-shadow .2s ease;
+    background: #fff; border-radius: 18px; padding: 14px 14px 14px 16px;
+    box-shadow: 0 1px 2px rgba(0, 20, 40, .04), 0 6px 16px -12px rgba(8, 50, 110, .25);
   }
-  .hero-meta .chip:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(12,68,190,.26); }
-  .hero-meta .chip .ico { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:12px; background:#eaf3ff; color:#1a73e8; flex-shrink:0; }
-  .hero-meta .chip .ico svg { display:block; }
-  .hero-meta .chip .t { display:flex; flex-direction:column; line-height:1.4; gap:1px; text-align:left; }
-  .hero-meta .chip .t .label { font-size:12px; color:#6b7c98; letter-spacing:.4px; }
-  .hero-meta .chip .t b { font-size:15px; font-weight:700; color:#0d3aa0; }
-  .hero-meta .chip .go { margin-left:auto; display:flex; align-items:center; color:#1a73e8; opacity:.7; transition:transform .2s ease, opacity .2s ease; }
-  .hero-meta .chip:hover .go { transform: translateX(3px); opacity:1; }
-
-  /* ===== 布局 ===== */
-  .layout { max-width: 1150px; margin: 0 auto; padding: 36px 24px 20px; display: flex; gap: 30px; align-items: flex-start; }
-  .toc {
-    width: 274px; position: sticky; top: 22px; flex-shrink: 0;
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px 14px; box-shadow: var(--shadow-sm); max-height: calc(100vh - 44px); overflow: auto;
+  .entry-ico {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--frame); color: var(--ink);
   }
-  .toc-head { display: flex; align-items: center; gap: 8px; padding: 2px 10px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
-  .toc-head .mark { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .toc-head .mark svg { display:block; }
-  .toc h3 { font-size: 15px; font-weight: 700; color: var(--text); }
-  .toc ul { list-style: none; }
-  .toc li { position: relative; }
-  .toc li a {
-    display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin: 1px 0; border-radius: 10px;
-    color: var(--text-2); text-decoration: none; font-size: 14px; transition: all .16s ease;
-    border-left: 3px solid transparent;
+  .entry-ico .ic { width: 20px; height: 20px; }
+  .entry-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; gap: 1px; }
+  .entry-label { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  .entry-txt b { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .entry-acts { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .copy-btn {
+    border: none; cursor: pointer; padding: 7px 11px; border-radius: 999px;
+    background: rgba(8, 13, 18, .07); color: #3b4043;
+    font-size: 12px; font-weight: 700; line-height: 1;
+    transition: background .15s ease, color .15s ease, scale .2s cubic-bezier(.3, 1.4, .5, 1);
   }
-  .toc li a .bullet { width: 5px; height: 5px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; transition: all .16s ease; }
-  .toc li a:hover { background: var(--primary-soft); color: var(--primary); }
-  .toc li a:hover .bullet { background: var(--primary-2); }
-  .toc li a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; border-left-color: var(--primary); }
-  .toc li a.active .bullet { background: var(--primary); }
-  .toc li.lv2 a { padding-left: 24px; font-size: 13px; color: var(--text-3); }
-
-  .content { flex: 1; min-width: 0; }
-
-  /* ===== 章节卡片 ===== */
-  section.card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 34px 36px; margin-bottom: 28px; box-shadow: var(--shadow-sm); scroll-margin-top: 18px;
-    transition: box-shadow .2s ease;
+  .copy-btn:hover { background: rgba(8, 13, 18, .12); color: var(--ink); scale: 1.04; }
+  .copy-btn:active { scale: .97; }
+  .copy-btn.copied { background: var(--mint); color: #0b7a4b; }
+  .entry-go {
+    width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: #fff; text-decoration: none;
+    transition: scale .2s cubic-bezier(.3, 1.4, .5, 1), background .15s ease;
   }
-  section.card:hover { box-shadow: var(--shadow-md); }
-  .card h2 { font-size: 25px; font-weight: 800; display: flex; align-items: center; gap: 14px; margin-bottom: 8px; letter-spacing: -.3px; }
-  .card h2 .num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 38px; height: 38px; border-radius: 11px; background: var(--grad);
-    color: #fff; font-size: 18px; font-weight: 800; flex-shrink: 0; box-shadow: 0 6px 14px rgba(37,99,235,.32);
+  .entry-go:hover { scale: 1.08; background: #000; }
+  .entry-go .ic { width: 16px; height: 16px; }
+  .cover-doodle { position: absolute; right: -14px; top: -24px; width: 170px; height: 170px; pointer-events: none; opacity: .9; }
+
+  /* ===== 章节 ===== */
+  .chapter { margin-top: 58px; scroll-margin-top: 100px; }
+  .chapter > .eyebrow { margin-bottom: 6px; }
+  .chapter h2 {
+    font-size: 31px; font-weight: 700; line-height: 1.3;
+    letter-spacing: -.025em; margin-bottom: 14px; color: var(--ink);
   }
-  .card h3 { font-size: 18px; font-weight: 700; margin: 26px 0 8px; display: flex; align-items: center; gap: 10px; color: #0f172a; }
-  .card h3 .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--primary); flex-shrink: 0; transform: rotate(45deg); }
-  .card .lead { color: var(--text-2); margin-bottom: 6px; font-size: 15px; }
-  .card p { margin: 8px 0; color: var(--text-2); font-size: 15px; }
-  .card ul, .card ol { margin: 8px 0 8px 22px; color: var(--text-2); }
-  .card li { margin: 5px 0; }
+  .chapter h3 {
+    font-size: 19.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em;
+    margin: 36px 0 10px; color: var(--ink); scroll-margin-top: 104px;
+  }
+  .chapter h4 { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+  .chapter p { margin: 12px 0; color: var(--body); font-size: 16px; line-height: 1.85; }
+  .chapter p.lead { font-size: 17.5px; line-height: 1.8; color: #24292f; margin: 0 0 12px; }
+  .chapter p b, .chapter li b, .chapter td b { color: var(--ink); font-weight: 700; }
+  .chapter ul, .chapter ol { margin: 12px 0 12px 20px; color: var(--body); font-size: 15.5px; }
+  .chapter li { margin: 7px 0; }
+  .chapter ul li::marker { color: var(--blue); }
+  .marker { background: linear-gradient(transparent 58%, var(--marker) 58%); padding: 0 2px; }
 
-  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+  /* 功能卡片（paco 风格粉彩平涂） */
+  .cap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0 22px; }
+  .cap { padding: 20px; border-radius: var(--r-card); background: var(--frame); }
+  .cap:nth-child(4n+2) { background: var(--cream); }
+  .cap:nth-child(4n+3) { background: var(--lilac); }
+  .cap:nth-child(4n+4) { background: var(--mint); }
+  .cap-ico {
+    width: 42px; height: 42px; margin-bottom: 14px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .85); color: var(--ink);
+  }
+  .cap-ico .ic { width: 21px; height: 21px; }
+  .cap h4 { font-size: 16px; margin-bottom: 4px; }
+  .cap p { font-size: 13.5px; line-height: 1.68; margin: 0; color: #3c4750; }
 
-  /* ===== 截图 ===== */
+  .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
+  .mini { background: var(--frame); border-radius: 20px; padding: 18px 20px; }
+  .mini:nth-child(even) { background: var(--cream); }
+  .mini h4 { margin-bottom: 4px; }
+  .mini p { font-size: 13.5px; line-height: 1.7; margin: 0; color: #3c4750; }
+
+  /* 表格（文档风细线） */
+  .table-wrap { margin: 18px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+  table.tbl th {
+    text-align: left; padding: 12px 16px; white-space: nowrap;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: #424a53;
+    background: #f6f8fa; border-bottom: 1px solid var(--line);
+  }
+  table.tbl td {
+    padding: 13px 16px; color: var(--body); vertical-align: top;
+    border-bottom: 1px solid var(--line); line-height: 1.68;
+  }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl tbody tr:hover td { background: #fbfdff; }
+  table.tbl td:first-child { color: var(--ink); font-weight: 600; }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .badge-blue { background: var(--frame); color: #0b6bcb; }
+  .badge-green { background: var(--mint); color: #0b7a4b; }
+  .badge-orange { background: var(--cream); color: #9a5b00; }
+  .badge-purple { background: var(--lilac); color: #5a3fc0; }
+  .badge-red { background: var(--pink); color: #c0265a; }
+  .badge-gray { background: #f1f5f8; color: var(--body); }
+
+  /* 步骤 */
+  .steps { list-style: none; margin: 18px 0 20px !important; display: flex; flex-direction: column; }
+  .steps li { position: relative; display: flex; gap: 14px; padding: 0 0 20px; margin: 0; font-size: 15.5px; color: var(--body); }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: ""; position: absolute; left: 15px; top: 32px; bottom: 2px; width: 1.5px;
+    background: repeating-linear-gradient(180deg, #c9d6df 0 4px, transparent 4px 8px);
+  }
+  .steps li:last-child::before { display: none; }
+  .step-no {
+    width: 31px; height: 31px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff; border-radius: 50%;
+    background: var(--ink); margin-top: 1px;
+  }
+  .steps li > span:last-child { padding-top: 2px; line-height: 1.78; }
+
+  /* 提示（粉彩块） */
+  .note {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 15px 18px; margin: 20px 0; border-radius: 18px;
+    background: var(--frame); color: #24424f;
+    font-size: 14.5px; line-height: 1.75;
+  }
+  .note.warn { background: var(--cream); color: #6b4a10; }
+  .note-ico {
+    width: 28px; height: 28px; flex-shrink: 0; margin-top: 1px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; color: #0b6bcb;
+  }
+  .note.warn .note-ico { color: #c07a00; }
+  .note-ico .ic { width: 16px; height: 16px; stroke-width: 2; }
+  .note b { color: inherit; font-weight: 700; }
+
+  /* 截图（平涂浅蓝画框） */
   .shot { margin: 22px 0 10px; }
-  .shot img {
-    width: 100%; display: block; border-radius: 14px; border: 1px solid var(--border);
-    box-shadow: 0 10px 28px rgba(16,24,40,.09); background: #fff; transition: transform .25s ease, box-shadow .25s ease;
+  .shot-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0 8px; }
+  .shot-row .shot { margin: 0; }
+  .shot-frame { padding: 12px; border-radius: var(--r-card); background: var(--frame); }
+  .shot-frame img {
+    display: block; width: 100%; height: auto; aspect-ratio: 1858 / 1405;
+    border-radius: 14px; background: #fff;
   }
-  .shot:hover img { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(16,24,40,.13); }
-  .shot figcaption { text-align: center; color: var(--text-3); font-size: 13px; margin-top: 10px; }
-  .shot .numtag {
-    display: block; text-align: center; margin-bottom: 10px;
-    color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  .shot figcaption {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin-top: 11px; padding: 0 4px;
+    font-size: 13px; line-height: 1.6; color: var(--muted);
   }
-  .shot .numtag::before, .shot .numtag::after { content: "—"; color: #cbd5e1; margin: 0 8px; }
-
-  /* ===== 步骤 / 提示 ===== */
-  .steps { list-style: none; margin: 14px 0 !important; }
-  .steps li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--border); align-items: flex-start; }
-  .steps li:last-child { border-bottom: none; }
-  .steps .step-no {
-    width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft);
-    color: var(--primary); font-weight: 800; font-size: 14px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  .fig-no {
+    flex-shrink: 0; margin-top: 1px; padding: 2px 8px; border-radius: 7px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    color: var(--ink); background: var(--marker); transform: rotate(-2deg);
   }
-  .tip {
-    background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 13px 18px; margin: 16px 0; font-size: 14px; color: #78350f;
+
+  /* 常见问题（分隔线风格） */
+  .faq { margin-top: 18px; border-top: 1px solid var(--line); }
+  .qa { border-bottom: 1px solid var(--line); scroll-margin-top: 96px; }
+  .qa summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 17px 2px; font-size: 17px; font-weight: 700; color: var(--ink);
+    transition: color .15s ease;
   }
-  .tip.info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: #1e3a8a; }
-  .tip b { color: inherit; }
-  .info-block { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
-  .info-block .info-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary:hover, .qa[open] summary { color: var(--link); }
+  .qa-plus {
+    position: relative; width: 24px; height: 24px; flex-shrink: 0;
+    border-radius: 50%; background: var(--frame);
+    transition: transform .22s ease, background .22s ease;
+  }
+  .qa-plus::before, .qa-plus::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    background: #0b6bcb; border-radius: 2px;
+  }
+  .qa-plus::before { width: 10px; height: 2px; transform: translate(-50%, -50%); }
+  .qa-plus::after { width: 2px; height: 10px; transform: translate(-50%, -50%); transition: opacity .2s ease; }
+  .qa[open] .qa-plus { background: var(--ink); }
+  .qa[open] .qa-plus::before, .qa[open] .qa-plus::after { background: #fff; }
+  .qa[open] .qa-plus::after { opacity: 0; }
+  .qa-body { padding: 0 2px 18px; }
+  .qa-body p { margin: 0; font-size: 15px; line-height: 1.8; color: var(--body); }
 
-  .badge { display: inline-block; padding: 2px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-  .badge-blue { background: var(--primary-soft); color: var(--primary); }
-  .badge-green { background: #ecfdf5; color: #059669; }
-  .badge-orange { background: #fff7ed; color: #ea580c; }
-  .badge-red { background: #fef2f2; color: #dc2626; }
-  .badge-gray { background: #f1f5f9; color: var(--text-2); }
-  .badge-purple { background: #f5f3ff; color: #7c3aed; }
+  /* 底部深色 CTA（paco 深色房间段） */
+  .cta {
+    position: relative; overflow: hidden; margin-top: 64px;
+    background: var(--dark); color: var(--dark-text);
+    border-radius: var(--r-panel); padding: 32px 34px;
+  }
+  .cta-eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--dark-muted); opacity: .72;
+  }
+  .cta h3 { font-size: 25px; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; margin: 8px 0 18px; max-width: 440px; color: var(--dark-text); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    padding: 11px 22px; border-radius: 999px; font-size: 14.5px; font-weight: 700;
+    transition: scale .2s cubic-bezier(.3, 1.4, .5, 1), background .15s ease;
+  }
+  .pill:hover { scale: 1.04; }
+  .pill:active { scale: .97; }
+  .pill-light { background: #fff; color: var(--ink); }
+  .pill-ghost { background: rgba(255, 255, 255, .12); color: #fff; }
+  .pill-ghost:hover { background: rgba(255, 255, 255, .2); }
+  .cta-confetti { position: absolute; right: -18px; top: 50%; transform: translateY(-50%); width: 260px; height: 220px; pointer-events: none; opacity: .95; }
 
-  table.kv { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
-  table.kv th, table.kv td { border: 1px solid var(--border); padding: 12px 16px; text-align: left; }
-  table.kv th { background: #f8fafc; font-weight: 700; white-space: nowrap; color: #0f172a; }
-  table.kv td { color: var(--text-2); }
-  table.kv tr:hover td { background: #fafbff; }
+  /* ===== 右侧本页目录 ===== */
+  .page-toc { padding-left: 8px; min-width: 0; }
+  .toc-inner { position: sticky; top: 104px; padding: 0 4px 24px 16px; max-height: calc(100vh - 124px); overflow-y: auto; scrollbar-width: none; }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner.empty { visibility: hidden; }
+  .toc-label { font-size: 11px; font-weight: 700; color: #8b97a3; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; padding-left: 8px; }
+  .toc-list { border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .toc-list a {
+    display: block; text-decoration: none; padding: 5px 8px; margin-left: -2px;
+    border-left: 2px solid transparent;
+    font-size: 13px; line-height: 1.55; color: #6e7781;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .toc-list a:hover { color: var(--ink); }
+  .toc-list a.active { color: var(--ink); font-weight: 700; border-left-color: var(--blue); }
+  .toc-list a.lv3 { padding-left: 16px; font-size: 12.5px; }
 
-  /* ===== 页脚 ===== */
-  .footer { text-align: center; color: var(--text-3); font-size: 13px; padding: 34px 20px 50px; }
-  .footer .brand { font-size: 15px; color: var(--text-2); margin-bottom: 6px; font-weight: 600; }
+  /* ===== 页脚（纸张内） ===== */
+  .site-footer { max-width: 1280px; margin: 0 auto; padding: 34px 24px 38px; }
+  .footer-grid {
+    display: flex; align-items: center; justify-content: space-between; gap: 48px;
+    border-top: 1px solid var(--line); padding-top: 32px;
+  }
+  .footer-brand-col { max-width: 360px; }
+  .footer-brand-col .brand { gap: 11px; }
+  .footer-brand-col .brand-name { font-size: 15.5px; font-weight: 700; }
+  .footer-slogan { margin-top: 8px; color: #6c7d92; font-size: 13.5px; line-height: 1.65; }
+  .footer-cols { display: flex; gap: 68px; }
+  .footer-col { display: flex; flex-direction: column; gap: 8px; min-width: 132px; }
+  .footer-col h3 { font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: .08em; color: #9cadc1; margin-bottom: 4px; }
+  .footer-col a { text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.5; color: #3a4a5e; transition: color .2s ease; }
+  .footer-col a:hover { color: #0b1624; }
 
-  .back-top { position: fixed; right: 30px; bottom: 38px; width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 20px rgba(37,99,235,.42); font-size: 18px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: all .25s ease; z-index: 5; }
-  .back-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .back-top:hover { background: var(--primary-2); }
+  /* ===== 底部贴底舞台（参考 app-intro 页脚效果） ===== */
+  .footer-stage {
+    position: relative; z-index: 0;
+    margin-top: -56px; padding: 94px 0 20px;
+    background: #c6e1f3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    letter-spacing: normal;
+    font-variant-numeric: normal;
+  }
+  .footer-stage::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: #e4f5ff;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23n%29'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23n%29'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 26rem) {
+    .footer-stage.is-pinned { position: sticky; bottom: 0; }
+  }
+  .stage-inner { width: min(100% - 48px, 1160px); margin: 0 auto; }
+  .footer-scene { position: relative; width: 288px; margin: 0 auto; }
+  .stage-art { display: block; width: 100%; height: auto; }
+  .stage-note {
+    position: absolute; right: 86%; bottom: 34%;
+    color: #1c3955; font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", serif;
+    font-size: 12.5px; font-weight: 600; line-height: 1.5; text-align: center; white-space: nowrap;
+    transform: rotate(-4deg); transform-origin: 100% 100%;
+  }
+  .stage-arrow {
+    position: absolute; top: 40%; left: 88%; width: 28px; height: auto; color: #111;
+    transform: translate(-50%, -50%) rotate(78deg);
+  }
+  .stage-backtop {
+    position: absolute; top: 25%; left: 96%;
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 28px; padding: 0 12px; border-radius: 999px;
+    background: #0b1624; color: #fff; text-decoration: none;
+    font-size: 11.5px; font-weight: 600; line-height: 1; white-space: nowrap;
+    transform: rotate(-4deg);
+    transition: background-color .2s ease, transform .2s ease;
+  }
+  .stage-backtop:hover { background: #1c70ee; transform: rotate(-4deg) translateY(-1px); }
+  .stage-copyright { margin: 6px 28px 0 0; color: #7aa4b7; font-size: 12.8px; font-weight: 500; line-height: 1.5; text-align: right; }
+  @keyframes stageRise {
+    from { opacity: 0; translate: 0 16px; }
+    to { opacity: 1; translate: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-stage.is-inview .stage-art { animation: stageRise .7s cubic-bezier(.2, .8, .2, 1) .08s both; }
+    .footer-stage.is-inview .stage-note { animation: stageRise .62s cubic-bezier(.2, .8, .2, 1) .12s both; }
+    .footer-stage.is-inview .stage-backtop { animation: stageRise .62s cubic-bezier(.2, .8, .2, 1) .26s both; }
+    .footer-stage.is-inview .stage-arrow { animation: stageRise .62s cubic-bezier(.2, .8, .2, 1) .34s both; }
+  }
 
-  @media (max-width: 940px) {
-    .layout { flex-direction: column; }
-    .toc { width: 100%; position: static; max-height: none; }
-    .hero h1 { font-size: 30px; }
-    .card { padding: 24px 20px; }
-    .toc ul { display: flex; flex-wrap: wrap; }
-    .toc li { flex: 1 1 auto; }
-    .toc li.lv2 a { padding-left: 10px; }
+  /* ===== 移动端菜单 / 搜索弹层 ===== */
+  .overlay { position: fixed; inset: 0; z-index: 200; }
+  .overlay[hidden] { display: none; }
+  .overlay::before { content: ""; position: absolute; inset: 0; background: rgba(8, 13, 18, .42); }
+  .mobile-menu {
+    position: absolute; inset: 0; background: var(--paper);
+    display: flex; flex-direction: column;
+  }
+  .mobile-menu-head {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px 12px 22px; border-bottom: 1px solid var(--line);
+    font-size: 16px; font-weight: 700;
+  }
+  .mobile-menu-body { flex: 1; overflow-y: auto; padding: 16px 20px 48px; }
+  .mobile-menu-body .side-title { font-size: 15px; padding: 0 4px 6px; }
+  .mobile-menu-body a { padding: 11px 12px; font-size: 15px; border-radius: 10px; }
+  .mobile-menu-body .side-children { margin-left: 4px; }
+  .mobile-menu-body .side-children a { font-size: 14px; padding: 8px 10px; }
+
+  .search-panel {
+    position: relative; width: min(640px, calc(100% - 28px));
+    margin: 9vh auto 0; background: var(--paper); border-radius: 20px;
+    overflow: hidden; box-shadow: 0 24px 60px -18px rgba(8, 50, 110, .35);
+  }
+  .search-box { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .search-box > .ic { width: 21px; height: 21px; color: #5b6771; flex-shrink: 0; }
+  .search-box input {
+    flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+    font-family: inherit; font-size: 16px; color: var(--ink); line-height: 1.5;
+  }
+  .search-box input::placeholder { color: #8b97a3; }
+  .search-results { max-height: 58vh; overflow-y: auto; padding: 8px; }
+  .search-hint { padding: 18px 12px; font-size: 13px; color: var(--muted); text-align: center; }
+  .search-item {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    border: none; background: transparent; cursor: pointer; font-family: inherit;
+    padding: 10px 12px; border-radius: 12px; color: var(--ink);
+  }
+  .search-item:hover, .search-item:focus-visible { background: var(--frame); }
+  .search-item .si-no {
+    font-family: var(--mono); font-size: 11px; color: #0b6bcb; font-weight: 700;
+    background: #fff; border-radius: 7px; padding: 4px 7px; flex-shrink: 0;
+  }
+  .search-item .si-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.45; }
+  .search-item .si-t b { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-item .si-t small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.no-scroll { overflow: hidden; }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 1279px) {
+    .docs { grid-template-columns: 248px minmax(0, 1fr); }
+    .page-toc { display: none; }
+    .content { max-width: 768px; }
+  }
+  @media (max-width: 1023px) {
+    .header-inner { height: 68px; gap: 14px; }
+    .top-nav { display: none; }
+    .menu-btn { display: inline-flex; }
+    .ver-tag { display: none; }
+    .docs { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 20px; }
+    .sidebar { display: none; }
+    .content { width: 100%; max-width: 768px; margin: 0 auto; padding: 0; }
+    .chapter { scroll-margin-top: 88px; }
+    .chapter h3 { scroll-margin-top: 92px; }
+    .qa { scroll-margin-top: 86px; }
+    .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .header-inner { padding: 0 14px; }
+    .brand-name { font-size: 14.5px; }
+    .brand-pill { display: none; }
+    .sheet { border-radius: 0 0 36px 36px; }
+    .docs { padding: 22px 16px 16px; }
+    .page-head h1 { font-size: 34px; }
+    .page-sub { font-size: 15.5px; }
+    .cover { padding: 20px 18px; border-radius: 22px; }
+    .cover h2 { font-size: 20px; }
+    .entries { grid-template-columns: minmax(0, 1fr); }
+    .entry { min-width: 0; padding: 12px 12px 12px 14px; gap: 10px; }
+    .entry-txt b { font-size: 12.5px; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+    .entry-ico { width: 38px; height: 38px; }
+    .copy-btn { padding: 6px 9px; }
+    .cover-doodle { width: 120px; height: 120px; right: -22px; top: -26px; opacity: .45; }
+    .chapter { margin-top: 46px; }
+    .chapter h2 { font-size: 25px; }
+    .chapter h3 { font-size: 18px; margin-top: 30px; }
+    .chapter p { font-size: 15.5px; }
+    .chapter p.lead { font-size: 16.5px; }
+    .cap-grid, .mini-grid, .shot-row { grid-template-columns: 1fr; }
+    .shot-frame { padding: 9px; border-radius: 18px; }
+    .shot-frame img { border-radius: 11px; }
+    .cta { padding: 24px 20px; margin-top: 48px; border-radius: 22px; }
+    .cta h3 { font-size: 21px; }
+    .cta-confetti { width: 180px; height: 160px; opacity: .45; }
+    .site-footer { padding: 28px 16px 30px; }
+    .footer-grid { flex-direction: column; align-items: flex-start; padding-top: 26px; gap: 22px; }
+    .footer-cols { width: 100%; gap: 0; justify-content: space-between; }
+    .footer-col { min-width: 0; }
+    .footer-stage { margin-top: -36px; padding: 62px 0 14px; }
+    .footer-scene { width: 236px; }
+    .stage-art { width: 236px; }
+    .stage-note { font-size: 11.5px; }
+    .stage-backtop { top: 10%; left: 78%; height: 26px; padding: 0 11px; font-size: 11px; }
+    .stage-arrow { top: 46%; left: 90%; width: 24px; transform: translate(-50%, -50%) rotate(40deg); }
+    .stage-copyright { margin: 8px 16px 0 0; font-size: 12px; }
+    .sheet { border-radius: 0 0 36px 36px; }
+    table.tbl th, table.tbl td { padding: 11px 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+  @media print {
+    .site-header, .sidebar, .page-toc, .overlay, .progress { display: none !important; }
+    body { background: #fff; }
+    .docs { display: block; max-width: none; }
+    .content { max-width: none; }
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-<!-- ===== Banner ===== -->
-<header class="hero">
-  <div class="glow"></div>
-  <div class="hero-inner">
-    <span class="hero-badge"><span class="dot"></span>智慧巡检管理系统 · User Manual</span>
-    <h1>用户使用手册</h1>
-    <p class="hero-sub">本手册基于当前最新版本系统编写，涵盖登录、工作台、实时视频、消息通知、设备管理、智慧巡检、云广播、系统管理八大功能模块，帮助管理人员快速上手并高效开展日常巡检与设备运营工作。</p>
-    <div class="hero-meta">
-      <a class="chip" href="https://inspection.smartcloudcon.com" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="t"><span class="label">中国大陆入口</span><b>inspection.smartcloudcon.com</b></span><span class="go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span></a>
-      <a class="chip" href="https://inspection-asia.smartcloudcon.com" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="t"><span class="label">亚太地区入口</span><b>inspection-asia.smartcloudcon.com</b></span><span class="go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span></a>
+<!-- SVG 图标与品牌符号 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12.4 12.2c0-2 2.3-3.1 4-2 2.4 1.5 1.8 5-1.2 6.1-3.6 1.3-7.4-1.2-7.9-4.7C6.8 7.3 10.4 3.8 14.8 4.5c4.8.8 7 5.5 5.7 9.9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3v9l-6-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 7.5-2.5 9h17c0-1.5-2.5-2.5-2.5-9Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3l1.8 4.5-2.3 1.4a12.5 12.5 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8v3a1.5 1.5 0 0 1-1.6 1.5C10.4 19.3 4.7 13.6 4 5.1A1.5 1.5 0 0 1 5.5 3.5Z"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 10.4a1.6 1.6 0 0 1 1.6 1.6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2a7 7 0 1 0-14 0C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3 6.5 1.6 1.6L7.5 5"/><path d="M11 6.5h10M11 12h10M11 17.5h10"/><path d="m3 12 1.6 1.6L7.5 10.5"/><path d="m3 17.5 1.6 1.6L7.5 16"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L16 19V5L7.5 9.5H4Z"/><path d="M19 9a4.5 4.5 0 0 1 0 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8L18.5 10H12l1-7.5Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 20a5.8 5.8 0 0 1 11.6 0"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6"/><path d="M17.6 14.6A5.8 5.8 0 0 1 21 20"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="3"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 9.5v4.5M12 17v.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 3.8 9 14 14 0 0 1-3.8 9 14 14 0 0 1-3.8-9A14 14 0 0 1 12 3Z"/></symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ===== 顶部栏 ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <img class="mark" src="../logo.png" alt="智慧巡检管理系统 Logo" />
+      <span class="brand-name">智慧巡检管理系统</span>
+      <span class="brand-pill">使用手册</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="#login">开始使用</a>
+      <a href="#intro">功能模块</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-right">
+      <span class="ver-tag">V1.2</span>
+      <button class="icon-btn" id="searchOpen" type="button" aria-label="搜索手册" title="搜索手册">
+        <svg class="ic"><use href="#i-search"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuOpen" type="button" aria-label="打开目录">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
-<!-- ===== 布局 ===== -->
-<div class="layout">
-  <!-- 目录（滚动定位） -->
-  <nav class="toc">
-    <div class="toc-head"><span class="mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg></span><h3>手册目录</h3></div>
-    <ul>
-      <li><a href="#intro"><span class="bullet"></span>系统简介</a></li>
-      <li><a href="#login"><span class="bullet"></span>登录与进入系统</a></li>
-      <li><a href="#workbench"><span class="bullet"></span>工作台</a></li>
-      <li><a href="#realtime-video"><span class="bullet"></span>实时视频</a></li>
-      <li><a href="#notification"><span class="bullet"></span>消息通知</a></li>
-      <li><a href="#device"><span class="bullet"></span>设备管理</a></li>
-      <li><a href="#inspection"><span class="bullet"></span>智慧巡检</a></li>
-      <li class="lv2"><a href="#ins-template"><span class="bullet"></span>巡检模板</a></li>
-      <li class="lv2"><a href="#ins-plan"><span class="bullet"></span>巡检计划</a></li>
-      <li class="lv2"><a href="#ins-daily"><span class="bullet"></span>日常巡检</a></li>
-      <li class="lv2"><a href="#ins-ai"><span class="bullet"></span>AI 巡检</a></li>
-      <li class="lv2"><a href="#ins-todo"><span class="bullet"></span>待办事项</a></li>
-      <li><a href="#broadcast"><span class="bullet"></span>云广播</a></li>
-      <li><a href="#system"><span class="bullet"></span>系统管理</a></li>
-      <li><a href="#faq"><span class="bullet"></span>常见问题</a></li>
-    </ul>
-  </nav>
+<div class="sheet">
+  <div class="docs">
+    <!-- ===== 左侧目录 ===== -->
+    <aside class="sidebar" aria-label="手册目录">
+      <div class="side-inner" id="sideNav">
+        <div class="side-group">
+          <div class="side-title">开始了解</div>
+          <a href="#intro"><span class="side-no">00</span>系统简介</a>
+          <a href="#login"><span class="side-no">01</span>登录与进入系统</a>
+          <a href="#workbench"><span class="side-no">02</span>工作台</a>
+        </div>
 
-  <!-- 正文 -->
-  <main class="content">
+        <div class="side-group">
+          <div class="side-title">核心业务</div>
+          <a href="#video-square"><span class="side-no">03</span>视频广场</a>
+          <a href="#alert-center"><span class="side-no">04</span>告警中心</a>
+          <a href="#call-center"><span class="side-no">05</span>呼叫中心</a>
+          <a href="#device"><span class="side-no">06</span>设备管理</a>
+          <a href="#gps"><span class="side-no">07</span>定位看护</a>
+          <a href="#inspection" class="parent"><span class="side-no">08</span>智慧巡检</a>
+          <div class="side-children">
+            <a href="#ins-template">巡检模板</a>
+            <a href="#ins-plan">巡检计划</a>
+            <a href="#ins-daily">日常巡检</a>
+            <a href="#ins-ai">AI 巡检</a>
+            <a href="#ins-todo">待办事项</a>
+          </div>
+          <a href="#broadcast"><span class="side-no">09</span>云广播</a>
+          <a href="#energy"><span class="side-no">10</span>能耗管理</a>
+          <a href="#traffic"><span class="side-no">11</span>人流统计</a>
+        </div>
 
-    <!-- 系统简介 -->
-    <section class="card" id="intro">
-      <h2><span class="num">0</span>系统简介</h2>
-      <p class="lead">智慧巡检管理系统是一套面向多行业客户的「设备 + 巡检 + 广播 + 运营」一体化管理平台，可广泛应用于门店、仓储、物业、学校、园区等多种场景。</p>
-      <p>系统通过摄像头等物联设备，为各类行业场所提供视频实时监控、智慧巡检、视频点检、AI 智能识别、云广播等能力，帮助运营人员统一管理分布在不同区域的项目点，及时发现与处置异常，保障各场所规范运营与安全。</p>
-      <div class="divider"></div>
-      <h3><span class="dot"></span>系统主要能力</h3>
-      <table class="kv">
-        <thead><tr><th>能力</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td><span class="badge badge-blue">实时视频</span></td><td>实时查看各场所摄像头画面，掌握现场动态</td></tr>
-          <tr><td><span class="badge badge-blue">设备管理</span></td><td>统一管理设备列表、设备维护、算法服务商城与安装记录</td></tr>
-          <tr><td><span class="badge badge-green">智慧巡检</span></td><td>巡检模板 → 巡检计划 → 巡检任务 → 执行记录的全流程闭环</td></tr>
-          <tr><td><span class="badge badge-green">AI 巡检</span></td><td>基于智能算法自动识别异常，输出分析结果与合格率</td></tr>
-          <tr><td><span class="badge badge-orange">云广播</span></td><td>实时 / 定时 / 事件广播，并管理广播媒体资源库</td></tr>
-          <tr><td><span class="badge badge-gray">系统管理</span></td><td>角色、组织、成员、日志、企业、品牌等基础配置</td></tr>
-        </tbody>
-      </table>
-      <div class="tip info"><b>提示：</b>不同角色的账号权限不同，菜单可见项以登录账号的实际权限为准。</div>
-    </section>
-
-    <!-- 登录 -->
-    <section class="card" id="login">
-      <h2><span class="num">1</span>登录与进入系统</h2>
-      <p class="lead">使用手机号 + 密码登录，登录成功后选择所属企业进入系统。</p>
-      <ol class="steps">
-        <li><span class="step-no">1</span><span>打开浏览器访问 <b>inspection.smartcloudcon.com</b>，进入系统登录页。</span></li>
-        <li><span class="step-no">2</span><span>输入手机号与密码，点击登录（首次使用请通过管理员开通账号）。</span></li>
-        <li><span class="step-no">3</span><span>登录成功后进入「选择企业」页面，点击您的企业卡片，再点击「进入系统」。</span></li>
-      </ol>
-      <div class="shot">
-        <span class="numtag">图 1-1 · 登录页</span>
-        <figure><img src="images/login.png" alt="智慧巡检管理系统登录页" /><figcaption>输入手机号与密码登录系统</figcaption></figure>
+        <div class="side-group">
+          <div class="side-title">管理与支持</div>
+          <a href="#system"><span class="side-no">12</span>系统管理</a>
+          <a href="#faq"><span class="side-no">13</span>常见问题</a>
+        </div>
       </div>
-      <div class="shot">
-        <span class="numtag">图 1-2 · 选择企业</span>
-        <figure><img src="images/select-company.png" alt="选择企业进入系统" /><figcaption>选择所属企业，点击「进入系统」</figcaption></figure>
-      </div>
-      <div class="tip"><b>注意事项：</b>如果您看不到某些菜单，说明当前账号未开通对应模块权限，请联系系统管理员开通。</div>
-    </section>
+    </aside>
 
-    <!-- 工作台 -->
-    <section class="card" id="workbench">
-      <h2><span class="num">2</span>工作台</h2>
-      <p class="lead">登录后的默认首页，是各项目点运营数据的「第一屏」。</p>
-      <p>工作台集中呈现账户信息、企业信息、基础设置引导、待我处理、今日设备概览、巡检总览与告警推送，让管理人员一眼掌握全局。</p>
-      <div class="shot">
-        <span class="numtag">图 2-1 · 工作台首页</span>
-        <figure><img src="images/tp-workbench.png" alt="工作台首页" /><figcaption>工作台汇总待办、设备概览、巡检总览与告警推送</figcaption></figure>
-      </div>
-      <table class="kv">
-        <thead><tr><th>板块</th><th>内容</th></tr></thead>
-        <tbody>
-          <tr><td>账户信息</td><td>当前账号、所属企业与角色</td></tr>
-          <tr><td>企业信息</td><td>企业名称与联系方式</td></tr>
-          <tr><td>基础设置</td><td>新建组织 / 角色 / 成员 / 设备的开通引导</td></tr>
-          <tr><td>待我处理</td><td>待执行任务 / 待整改问题 / 待审核问题</td></tr>
-          <tr><td>今日设备概览</td><td>在线率，以及在线 / 休眠 / 离线数量与总数</td></tr>
-          <tr><td>巡检总览</td><td>任务总数 / 已执行 / 完成率</td></tr>
-          <tr><td>告警推送</td><td>实时设备告警列表</td></tr>
-        </tbody>
-      </table>
-    </section>
+    <!-- ===== 正文 ===== -->
+    <main class="content">
 
-    <!-- 实时视频 -->
-    <section class="card" id="realtime-video">
-      <h2><span class="num">3</span>实时视频</h2>
-      <p class="lead">集中查看各场所摄像头的实时画面，掌握现场运营与安全状况。</p>
-      <p>通过视频广场按组织快速筛选设备，进行实时观看，是远程巡查现场的常用入口。</p>
-      <div class="shot">
-        <span class="numtag">图 3-1 · 实时视频</span>
-        <figure><img src="images/realtime-video.png" alt="实时视频" /><figcaption>实时视频墙，按组织查看各场所画面</figcaption></figure>
-      </div>
-    </section>
+      <!-- 页面头部 -->
+      <div class="page-head">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>User Manual · 操作指南</span>
+        <h1>用户使用手册</h1>
+        <p class="page-sub">从登录进入到日常运营，一册掌握工作台、视频广场、告警中心、呼叫中心、设备管理、定位看护、智慧巡检、云广播、能耗管理、人流统计、系统管理与智能数据大屏的完整使用方法。</p>
+        <div class="page-meta">
+          <span class="meta-pill ink">V1.2</span>
+          <span class="meta-pill">更新于 2026 年 12 月</span>
+          <span class="meta-pill">12 个功能模块</span>
+          <span class="meta-pill">30 张界面示意图</span>
+        </div>
 
-    <!-- 消息通知 -->
-    <section class="card" id="notification">
-      <h2><span class="num">4</span>消息通知</h2>
-      <p class="lead">统一定向投放与查看设备事件告警消息，便于及时响应。</p>
-      <p>消息通知页内提供「设备事件告警」等标签页，可按类型查看系统推送的告警与通知内容。</p>
-      <div class="shot">
-        <span class="numtag">图 4-1 · 消息通知</span>
-        <figure><img src="images/notification.png" alt="消息通知" /><figcaption>消息通知页，查看设备事件告警</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- 设备管理 -->
-    <section class="card" id="device">
-      <h2><span class="num">5</span>设备管理</h2>
-      <p class="lead">统一管理摄像头等物联设备，覆盖设备列表、维护、算法商城与安装记录。</p>
-
-      <h3><span class="dot"></span>5.1 设备列表</h3>
-      <p>按组织树检索设备，支持按设备名称 / License / 状态筛选。列表展示设备名称、License、设备类型、组织路径、设备状态，并提供编辑、设置、观看等操作。</p>
-      <div class="shot">
-        <span class="numtag">图 5-1 · 设备列表</span>
-        <figure><img src="images/device-list.png" alt="设备列表" /><figcaption>设备列表：维护设备信息与启用状态</figcaption></figure>
+        <div class="cover">
+          <div class="cover-head">
+            <span class="sticker">访问入口</span>
+            <h2>选择您所在地区的系统入口</h2>
+            <p>请根据所在地区选择对应入口访问系统，登录后选择所属企业即可进入。</p>
+          </div>
+          <div class="entries">
+            <div class="entry">
+              <span class="entry-ico"><svg class="ic"><use href="#i-monitor"/></svg></span>
+              <span class="entry-txt">
+                <span class="entry-label">中国大陆入口</span>
+                <b>inspection.grushome.com</b>
+              </span>
+              <span class="entry-acts">
+                <button class="copy-btn" type="button" data-copy="https://inspection.grushome.com/">复制</button>
+                <a class="entry-go" href="https://inspection.grushome.com/" target="_blank" rel="noopener" aria-label="访问中国大陆入口"><svg class="ic"><use href="#i-arrow"/></svg></a>
+              </span>
+            </div>
+            <div class="entry">
+              <span class="entry-ico"><svg class="ic"><use href="#i-globe"/></svg></span>
+              <span class="entry-txt">
+                <span class="entry-label">亚太地区入口</span>
+                <b>inspection-asia.grushome.com</b>
+              </span>
+              <span class="entry-acts">
+                <button class="copy-btn" type="button" data-copy="https://inspection-asia.grushome.com/">复制</button>
+                <a class="entry-go" href="https://inspection-asia.grushome.com/" target="_blank" rel="noopener" aria-label="访问亚太地区入口"><svg class="ic"><use href="#i-arrow"/></svg></a>
+              </span>
+            </div>
+          </div>
+          <svg class="cover-doodle" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <path d="M122 26l4.5 10 10 4.5-10 4.5-4.5 10-4.5-10-10-4.5 10-4.5 4.5-10Z" fill="#FFC658"/>
+            <path d="M62 10v18M53 19h18" stroke="#88D1FF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="138" cy="98" r="9" fill="#BDA9FF"/>
+            <circle cx="36" cy="76" r="6" fill="#FFA1C1"/>
+            <path d="M84 62c8-10 24-2 19 9-4 9-19 8-19-3 0-13 20-17 29-8" stroke="#00A2FF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 116l12 12M56 116l-12 12" stroke="#FFC658" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
 
-      <h3><span class="dot"></span>5.2 设备维护</h3>
-      <p>查看设备型号与固件版本，对需要升级的设备进行固件升级，保障设备稳定运行。</p>
-      <div class="shot">
-        <span class="numtag">图 5-2 · 设备维护</span>
-        <figure><img src="images/device-maintenance.png" alt="设备维护" /><figcaption>设备维护：查看型号、固件版本并升级</figcaption></figure>
-      </div>
+      <!-- 00 系统简介 -->
+      <section class="chapter" id="intro">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>00 · Overview</span>
+        <h2>系统简介</h2>
+        <p class="lead">智慧巡检管理系统是一套面向多行业客户的「设备 + 巡检 + 广播 + 告警 + 运营」一体化管理平台，可广泛应用于门店、仓储、物业、学校、园区、公寓与养老看护等多种场景。</p>
+        <p>系统通过摄像头、传感器、定位终端、广播设备与电表等物联设备，为用户提供视频实时监控、智慧巡检、视频点检、AI 智能识别、云广播、呼叫对讲、定位看护、能耗管理与人员客流分析等能力，帮助运营人员统一管理分布在不同区域的项目点，<span class="marker">及时发现与处置异常</span>，保障各场所规范运营与安全。</p>
 
-      <h3><span class="dot"></span>5.3 智能服务商城</h3>
-      <p>按需开通 AI 算法服务包，为设备叠加智能识别能力（如区域入侵、客流等），是 AI 巡检的能力来源。</p>
-      <div class="shot">
-        <span class="numtag">图 5-3 · 智能服务商城</span>
-        <figure><img src="images/service-mall.png" alt="智能服务商城" /><figcaption>智能服务商城：选购 AI 智能算法服务</figcaption></figure>
-      </div>
+        <h3>系统主要能力</h3>
+        <div class="cap-grid">
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-grid"/></svg></span>
+            <h4>工作台</h4>
+            <p>账号与企业信息、基础设置引导、待办、设备与巡检总览、实时告警一屏掌握。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-video"/></svg></span>
+            <h4>视频广场</h4>
+            <p>多画面实时视频墙、视频回放与点位地图，支持云台、对讲、录像与视频轮巡。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-bell"/></svg></span>
+            <h4>告警中心</h4>
+            <p>设备事件告警统一检索与处理，支持批量管理及告警短信通知配置。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-phone"/></svg></span>
+            <h4>呼叫中心</h4>
+            <p>设备一键呼入，坐席接听来电、查看现场画面并进行双向语音沟通。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-device"/></svg></span>
+            <h4>设备管理</h4>
+            <p>设备列表与批量维护、固件升级、智能服务商城、服务开通与装维记录。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-pin"/></svg></span>
+            <h4>定位看护</h4>
+            <p>定位监控与轨迹回放、电子围栏告警、拍照上报记录，适用于人员与养老看护。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-checklist"/></svg></span>
+            <h4>智慧巡检</h4>
+            <p>巡检模板 → 巡检计划 → 巡检任务 → 执行记录 → 待办闭环的全流程管理。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-megaphone"/></svg></span>
+            <h4>云广播</h4>
+            <p>实时、定时与事件广播下发，统一管理广播媒体资源库与广播记录。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-bolt"/></svg></span>
+            <h4>能耗管理</h4>
+            <p>能耗概览趋势、异常告警处理、用电计划配置与电表远程通断电管控。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-users"/></svg></span>
+            <h4>人流统计</h4>
+            <p>客流统计概览、实时进出曲线与统计明细，辅助评估点位客流表现。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-sliders"/></svg></span>
+            <h4>系统管理</h4>
+            <p>组织架构、企业成员、角色权限、系统日志、企业中心与品牌设置。</p>
+          </div>
+          <div class="cap">
+            <span class="cap-ico"><svg class="ic"><use href="#i-monitor"/></svg></span>
+            <h4>智能数据大屏</h4>
+            <p>多维数据看板、实时视频墙与轮巡，进入即全屏展示，用于汇报与值守。</p>
+          </div>
+        </div>
 
-      <h3><span class="dot"></span>5.4 安装记录</h3>
-      <p>记录设备装配与上线的明细，便于追溯每台设备的安装与交付情况。</p>
-      <div class="shot">
-        <span class="numtag">图 5-4 · 安装记录</span>
-        <figure><img src="images/install-records.png" alt="安装记录" /><figcaption>安装记录：设备装配明细</figcaption></figure>
-      </div>
-      <div class="tip"><b>提示：</b>「服务开通记录」用于查看已开通服务的历史记录，使用方法与安装记录类似。</div>
-    </section>
+        <div class="note">
+          <span class="note-ico"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div><b>提示：</b>不同角色的账号权限不同，菜单可见项以登录账号的实际权限为准。本手册基于当前版本系统编写，界面与功能请以实际版本为准。</div>
+        </div>
+      </section>
 
-    <!-- 智慧巡检（本地原型） -->
-    <section class="card" id="inspection">
-      <h2><span class="num">6</span>智慧巡检</h2>
-      <p class="lead">系统核心模块，将「模板 → 计划 → 任务 → 执行 → 分析」形成完整闭环，并支持 AI 智能识别。</p>
-      <p>智慧巡检在左侧导航下按照「巡检模板、巡检计划、日常巡检、AI 巡检、待办事项」五个子模块组织，左侧提供组织树便于按区域筛选。</p>
+      <!-- 01 登录与进入系统 -->
+      <section class="chapter" id="login">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>01 · Getting Started</span>
+        <h2>登录与进入系统</h2>
+        <p class="lead">使用手机号 + 密码登录，登录成功后选择所属企业进入系统。系统提供中国大陆与亚太地区两个访问入口。</p>
 
-      <h3 id="ins-template"><span class="dot"></span>6.1 巡检模板</h3>
-      <p>巡检模板包含「基础问题库」与「巡检模板」两部分。先在「基础问题库」中维护巡检项（按巡检类如环境卫生 / 行为规范 / 安全管理分组），再据此创建巡检模板供计划引用。</p>
-      <div class="shot">
-        <span class="numtag">图 6-1 · 基础问题库</span>
-        <figure><img src="images/tp-item-library.png" alt="基础问题库" /><figcaption>基础问题库：按巡检类维护巡检项，支持标准图与描述</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 6-2 · 巡检模板</span>
-        <figure><img src="images/tp-template.png" alt="巡检模板" /><figcaption>巡检模板：配置各场景巡检查项（门店基础 / 明星店铺综合 / 陈列展示）</figcaption></figure>
-      </div>
+        <ol class="steps">
+          <li>
+            <span class="step-no">1</span>
+            <span>根据所在地区打开对应入口：中国大陆为 <b>https://inspection.grushome.com/</b>，亚太地区为 <b>https://inspection-asia.grushome.com/</b>，进入系统登录页。</span>
+          </li>
+          <li>
+            <span class="step-no">2</span>
+            <span>输入<b>手机号</b>与<b>密码</b>，点击「登录」；可勾选「记住我」保持登录状态（首次使用请通过管理员开通账号）。</span>
+          </li>
+          <li>
+            <span class="step-no">3</span>
+            <span>登录成功后进入「选择企业」页面，点击您的企业卡片，再点击「进入系统」。</span>
+          </li>
+          <li>
+            <span class="step-no">4</span>
+            <span>进入系统后默认打开「工作台」，可通过顶部导航切换其他业务模块。</span>
+          </li>
+        </ol>
 
-      <h3 id="ins-plan"><span class="dot"></span>6.2 巡检计划</h3>
-      <p>「巡检计划配置」用于创建巡检计划（如计划 A~F），设置执行区域/场所、巡检方式（在线 / 线下巡检）、循环方式（每日、每周、单次等）；计划下发后会在「巡检任务清单」中自动生成具体任务，可按区域、巡检方式、关联计划、计划状态等条件筛选。</p>
-      <div class="shot">
-        <span class="numtag">图 6-3 · 巡检计划配置</span>
-        <figure><img src="images/tp-plan-config.png" alt="巡检计划配置" /><figcaption>巡检计划配置：管理巡检计划与循环规则</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 6-4 · 巡检任务清单</span>
-        <figure><img src="images/tp-task-list.png" alt="巡检任务清单" /><figcaption>巡检任务清单：任务编号、执行时间、计划状态与推送状态</figcaption></figure>
-      </div>
+        <div class="shot-row">
+          <figure class="shot">
+            <div class="shot-frame"><img src="images/login.png" alt="智慧巡检管理系统登录页" loading="lazy" /></div>
+            <figcaption><span class="fig-no">图 1-1</span>登录页：输入手机号与密码登录系统</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame"><img src="images/select-company.png" alt="选择企业进入系统" loading="lazy" /></div>
+            <figcaption><span class="fig-no">图 1-2</span>选择企业：点击所属企业后「进入系统」</figcaption>
+          </figure>
+        </div>
 
-      <h3 id="ins-daily"><span class="dot"></span>6.3 日常巡检</h3>
-      <p>日常巡检提供「在线巡检」与「视频点检」两种方式，并通过左侧组织树按区域筛选。进入项目卡片点击「立即巡检」或「立即点检」即可发起，历史结果可在「视频点检记录」中复核。</p>
-      <div class="shot">
-        <span class="numtag">图 6-5 · 在线巡检</span>
-        <figure><img src="images/tp-online.png" alt="在线巡检" /><figcaption>在线巡检：按区域展示待执行巡检的项目卡片</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 6-6 · 视频点检</span>
-        <figure><img src="images/tp-spot-check.png" alt="视频点检" /><figcaption>视频点检：按项目卡片发起视频点检</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 6-7 · 视频点检记录</span>
-        <figure><img src="images/tp-spot-check-records.png" alt="视频点检记录" /><figcaption>视频点检记录：按日期 / 现场复核历史点检结果</figcaption></figure>
-      </div>
+        <div class="note warn">
+          <span class="note-ico"><svg class="ic"><use href="#i-warn"/></svg></span>
+          <div><b>注意事项：</b>如果您看不到某些菜单，说明当前账号未开通对应模块权限，请联系系统管理员在「角色管理」中为您开通。</div>
+        </div>
+      </section>
 
-      <h3 id="ins-ai"><span class="dot"></span>6.4 AI 巡检</h3>
-      <p>AI 巡检由「AI 巡检任务」与「AI 分析结果」两部分组成。系统基于 AI 算法自动创建检测任务，并对采集结果进行智能分析，输出分析图片、发现问题数量与合格率。</p>
-      <div class="shot">
-        <span class="numtag">图 6-8 · AI 巡检任务</span>
-        <figure><img src="images/tp-ai-task.png" alt="AI巡检任务" /><figcaption>AI 巡检任务：管理智能检测任务清单</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 6-9 · AI 分析结果</span>
-        <figure><img src="images/tp-ai-result.png" alt="AI分析结果" /><figcaption>AI 分析结果：分析图片、发现问题与合格率统计</figcaption></figure>
-      </div>
+      <!-- 02 工作台 -->
+      <section class="chapter" id="workbench">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>02 · Workbench</span>
+        <h2>工作台</h2>
+        <p class="lead">登录后的默认首页，是各项目点运营数据的「第一屏」，让管理人员一眼掌握全局。</p>
 
-      <h3 id="ins-todo"><span class="dot"></span>6.5 待办事项</h3>
-      <p>集中处理巡检相关待办，分为「待执行、待整改、待审核、已完成」四类，工作人员根据待办及时处理，确保巡检形成闭环。</p>
-      <div class="shot">
-        <span class="numtag">图 6-10 · 待办事项</span>
-        <figure><img src="images/tp-todos.png" alt="待办事项" /><figcaption>待办事项：按状态分类处理巡检待办</figcaption></figure>
-      </div>
-    </section>
+        <h3 id="wb-home">2.1 工作台首页</h3>
+        <p>工作台集中呈现账号与企业信息、基础设置引导、待我处理、今日设备概览、巡检总览与告警推送，同时也是进入「智能数据大屏」的快捷入口。</p>
 
-    <!-- 云广播（本地原型） -->
-    <section class="card" id="broadcast">
-      <h2><span class="num">7</span>云广播</h2>
-      <p class="lead">通过联网广播设备向各场所下发语音指令，支持实时、定时、事件多种触发方式，并统一管理广播媒体资源。</p>
-      <p>云广播在左侧导航下分为「广播管理」与「广播资源」两部分，左侧提供组织区域树，便于按区域批量下发。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-workbench.png" alt="工作台首页" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 2-1</span>工作台首页：汇总待办、设备概览、巡检总览与实时告警推送</figcaption>
+        </figure>
 
-      <h3><span class="dot"></span>7.1 广播管理</h3>
-      <p>「实时广播」支持选择组织 / 目标设备，设置播报方式（媒体库 / 在线朗读 / TTS 合成）后点击「开始广播」，并可随时停止。</p>
-      <div class="shot">
-        <span class="numtag">图 7-1 · 实时广播</span>
-        <figure><img src="images/tp-broadcast-realtime.png" alt="实时广播" /><figcaption>实时广播：选择目标设备并立即下发语音</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 7-2 · 定时广播</span>
-        <figure><img src="images/tp-broadcast-scheduled.png" alt="定时广播" /><figcaption>定时广播：设置日期范围、时间点与音频，可按需启用</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 7-3 · 事件广播</span>
-        <figure><img src="images/tp-broadcast-event.png" alt="事件广播" /><figcaption>事件广播：由告警 / AI / 设备事件触发自动广播</figcaption></figure>
-      </div>
-      <div class="shot">
-        <span class="numtag">图 7-4 · 广播记录</span>
-        <figure><img src="images/tp-broadcast-records.png" alt="广播记录" /><figcaption>广播记录：查看广播历史与成功 / 失败状态</figcaption></figure>
-      </div>
-      <div class="tip info"><b>提示：</b>「定时广播」可配置每日定时播报、特定时段等例行播报任务；「事件广播」可绑定消防告警、AI 闯入等事件，实现自动响应。</div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th style="width:26%">板块</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>智能数据大屏入口</td><td>卡片式入口，展示多维数据看板、实时视频墙与轮巡，点击即可全屏进入大屏</td></tr>
+              <tr><td>账号信息</td><td>当前账号、所属企业与角色</td></tr>
+              <tr><td>企业信息</td><td>企业名称与联系方式</td></tr>
+              <tr><td>基础设置</td><td>新建组织 / 新建角色 / 新建成员 / 添加设备 四步开通引导，可勾选「不再提示」</td></tr>
+              <tr><td>待我处理</td><td>待执行任务 / 待整改问题 / 待审核问题，点击可跳转对应待办列表</td></tr>
+              <tr><td>今日设备概览</td><td>设备在线率，以及在线 / 休眠 / 离线数量与设备总数</td></tr>
+              <tr><td>巡检总览</td><td>支持切换本周 / 上周 / 本月，展示任务总数、已执行与完成率</td></tr>
+              <tr><td>告警推送</td><td>实时刷新的设备告警列表，点击告警可跳转告警中心查看详情</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <div class="divider"></div>
-      <h3><span class="dot"></span>7.2 广播资源</h3>
-      <p>「媒体资源库」统一管理广播使用的音频素材，支持按分类管理、上传、录音与 TTS 合成，供各广播任务引用。</p>
-      <div class="shot">
-        <span class="numtag">图 7-5 · 媒体资源库</span>
-        <figure><img src="images/tp-broadcast-media.png" alt="媒体资源库" /><figcaption>媒体资源库：管理广播音频素材</figcaption></figure>
+        <h3 id="data-screen">2.2 智能数据大屏</h3>
+        <p>点击工作台顶部的「智能数据大屏」卡片即可进入全屏大屏页，适合投屏值守、参观汇报与集中调度。</p>
+        <div class="mini-grid">
+          <div class="mini">
+            <h4>多维运营看板</h4>
+            <p>集中展示设备在线率、巡检完成率、云广播成功率与目标设备数、告警统计等关键指标。</p>
+          </div>
+          <div class="mini">
+            <h4>实时视频墙与轮巡</h4>
+            <p>大屏内可直接添加设备布局画面，支持配置轮巡开关、切换时间与轮巡设备，自动轮播重点点位。</p>
+          </div>
+          <div class="mini">
+            <h4>全屏与退出</h4>
+            <p>进入后以全屏模式呈现，点击右上角「退出大屏」即可返回工作台。</p>
+          </div>
+          <div class="mini">
+            <h4>场景自适应</h4>
+            <p>大屏会结合当前企业的行业配置匹配展示内容，不同企业可呈现不同的业务侧重。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 视频广场 -->
+      <section class="chapter" id="video-square">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>03 · Video</span>
+        <h2>视频广场</h2>
+        <p class="lead">集中查看各场所摄像头的实时画面与历史录像，是远程巡查现场、处置异常最常用的入口。</p>
+
+        <h3>3.1 组织与设备树</h3>
+        <p>左侧为「组织与设备」侧边栏，顶部提供三个切换标签：<b>实时视频</b>、<b>视频回放</b>、<b>点位地图</b>。可通过搜索框快速定位组织区域或设备，点击节点即可将设备逐个加入画面墙；侧边栏支持一键收起 / 展开，为画面墙释放更多空间。</p>
+
+        <h3>3.2 实时视频画面与工具栏</h3>
+        <p>选中画面后可进行常用视频操作，主界面底部工具栏涵盖以下能力：</p>
+        <ul>
+          <li><b>画面控制：</b>播放 / 暂停、静音、主码流 / 子码流切换、全屏显示。</li>
+          <li><b>云台控制（PTZ）：</b>方向控制、云台灵敏度、变倍与光学变倍；支持收藏点位、切换、重命名与删除预置位。</li>
+          <li><b>语音与灯光：</b>支持语音对讲与灯光模式控制（需设备本身支持）。</li>
+          <li><b>画面处理：</b>画面翻转、电子放大、截图、本地录像、实时回看。</li>
+          <li><b>视频轮巡：</b>点击「视频轮巡」后按预设规则自动轮播画面，随时可停止轮巡。</li>
+        </ul>
+
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/realtime-video.png" alt="视频广场实时视频画面墙" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 3-1</span>视频广场：组织设备树 + 多画面实时视频墙（界面以实际版本为准）</figcaption>
+        </figure>
+
+        <h3>3.3 视频回放与点位地图</h3>
+        <p>切换到「视频回放」标签后，可按日期与时间检索云端录像，时间轴上区分<b>常规录像</b>与<b>事件录像</b>，支持播放、暂停与拖动定位。使用云录像服务前，请确认设备已开通云存服务；未开通时会给出相应提示。切换到「点位地图」标签可按地图位置快速找到设备并调阅画面。</p>
+      </section>
+
+      <!-- 04 告警中心 -->
+      <section class="chapter" id="alert-center">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>04 · Alert</span>
+        <h2>告警中心</h2>
+        <p class="lead">统一定向查看与处置设备事件告警，并可将关键告警通过短信推送给企业成员，确保异常及时响应。</p>
+
+        <h3 id="alert-events">4.1 设备事件告警</h3>
+        <p>告警中心左侧提供组织与设备树，支持搜索定位；右侧按<b>区域、事件类型、设备名称、License、告警时间</b>等条件组合筛选。列表展示所属组织分类、事件类型、设备名称、设备 License、告警时间、事件抓图等信息，支持查看告警详情与批量删除。</p>
+
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/notification.png" alt="告警中心设备事件告警列表" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 4-1</span>告警中心：按条件检索设备事件告警（示意图）</figcaption>
+        </figure>
+
+        <div class="note">
+          <span class="note-ico"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div><b>提示：</b>定位看护等模块产生的告警会同步进入告警中心，设备上报什么事件，告警中心就呈现对应的告警类型。</div>
+        </div>
+
+        <h3 id="sms-config">4.2 短信通知配置</h3>
+        <p>「短信通知配置」用于把设备告警以短信形式发送给企业成员：</p>
+        <ul>
+          <li>添加接收成员时，选择企业成员后<b>手机号自动带入</b>，并设置该成员负责的<b>接收范围</b>（告警区域）。</li>
+          <li>可随时启用 / 停用某个号码的短信接收，所有启用号码共享同一短信次数池。</li>
+          <li>在「短信套餐」中按需购买短信次数，支持支付宝 / 微信扫码支付，购买后在「订单」中查看历史记录。</li>
+        </ul>
+        <div class="note warn">
+          <span class="note-ico"><svg class="ic"><use href="#i-warn"/></svg></span>
+          <div><b>注意：</b>当没有启用的接收号码或剩余短信次数不足时，告警短信将不会发送，请及时检查配置与余额。</div>
+        </div>
+      </section>
+
+      <!-- 05 呼叫中心 -->
+      <section class="chapter" id="call-center">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>05 · Call Center</span>
+        <h2>呼叫中心</h2>
+        <p class="lead">当现场人员通过设备侧「一键呼叫」发起求助时，坐席在呼叫中心接听来电、查看现场画面并进行双向语音沟通。</p>
+
+        <h3>5.1 呼叫工作台</h3>
+        <p>呼叫工作台顶部显示当前值班坐席与在线状态（在线 · 可接听）。设备呼叫发起后，来电会以浮层形式与任意页面同步弹出，坐席可点击「接听」进入通话。</p>
+        <ul>
+          <li>接通后在通话面板中查看呼叫时间、设备编号与现场画面，并支持开关麦克风进行双向语音沟通。</li>
+          <li>多个坐席同时在线时，首个接通的坐席建立通话，其余坐席会收到「已被接听」提示。</li>
+          <li>挂断由设备侧触发，坐席端以接听与开关麦克风为主；无人接听时呼叫将自动结束。</li>
+        </ul>
+
+        <h3>5.2 呼叫记录</h3>
+        <p>「呼叫记录」汇总全部历史来电，支持按<b>日期范围、设备名称 / 编号、所属组织、接听坐席、结束原因</b>等条件筛选，并可点击查看呼叫详情（含设备信息、呼叫起止时间与处理结果），便于复盘与追溯。</p>
+      </section>
+
+      <!-- 06 设备管理 -->
+      <section class="chapter" id="device">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>06 · Devices</span>
+        <h2>设备管理</h2>
+        <p class="lead">统一管理摄像头等物联设备，覆盖设备列表与维护、智能服务商城、服务开通记录与设备装维记录。</p>
+
+        <h3>6.1 设备管理</h3>
+        <p>按组织树检索设备，支持按设备名称 / License / 状态筛选。列表展示设备名称、License、设备类型、组织路径与设备状态，可进行查看详情、编辑、设置、观看等操作。新增设备支持<b>单个添加</b>与<b>批量导入</b>，也可批量删除；录入时可在地图上点选设备安装位置。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/device-list.png" alt="设备列表" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 6-1</span>设备管理：维护设备信息、安装位置与启用状态</figcaption>
+        </figure>
+
+        <h3>6.2 设备维护</h3>
+        <p>查看设备型号与固件版本，支持发起<b>固件版本检测</b>（存在可升级版本时以红点标记），并执行单个升级或勾选设备后<b>批量升级</b>。升级需设备处于在线或休眠中状态；NVR 子设备不支持在系统内升级，请前往 NVR 设备端处理。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/device-maintenance.png" alt="设备维护" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 6-2</span>设备维护：查看型号、固件版本并进行升级</figcaption>
+        </figure>
+
+        <h3>6.3 智能服务商城</h3>
+        <p>按需选购 AI 算法服务包，为设备叠加智能识别能力（如区域入侵、客流统计等），是 AI 巡检与部分告警能力的基础。点击开通后在抽屉中选择需要开通的设备并确认，开通成功后可跳转「服务开通记录」查看。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/service-mall.png" alt="智能服务商城" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 6-3</span>智能服务商城：选购并开通 AI 智能算法服务</figcaption>
+        </figure>
+
+        <h3>6.4 服务开通记录与设备装维记录</h3>
+        <p>「服务开通记录」用于查看已开通服务的历史记录；「设备装维记录」记录设备装配与上线明细，包含 NVR 及其装维子设备详情，便于追溯每台设备的安装与交付情况。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/install-records.png" alt="设备装维记录" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 6-4</span>设备装维记录：设备装配与上线明细</figcaption>
+        </figure>
+      </section>
+
+      <!-- 07 定位看护 -->
+      <section class="chapter" id="gps">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>07 · GPS Care</span>
+        <h2>定位看护</h2>
+        <p class="lead">面向人员定位与养老看护场景，提供定位监控、电子围栏与拍照上报能力，帮助管理人员掌握目标位置并防范风险。</p>
+
+        <h3>7.1 定位监控</h3>
+        <p>定位监控以地图为主体，左侧为组织区域树，顶部汇总在线设备数与低电量设备数（电量低于 20% 提醒）。支持按<b>设备名称、设备状态、电量</b>筛选设备，点击设备可查看详情（含电量、在线状态等），并对当日有轨迹数据的设备执行<b>轨迹回放</b>。</p>
+
+        <h3>7.2 电子围栏</h3>
+        <p>电子围栏用于划定区域并自动告警，支持地图上绘制范围并进行配置：</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th style="width:24%">围栏类型</th><th>触发规则说明</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-green">安全区</span></td><td>固定在「离开」时告警，适用于防走失场景，如养老看护中的活动范围保护。</td></tr>
+              <tr><td><span class="badge badge-red">危险区</span></td><td>固定在「进入」时告警，适用于防闯入场景，如河道、危险设施周边。</td></tr>
+              <tr><td><span class="badge badge-purple">自定义区域</span></td><td>可自行勾选「进入」「离开」触发规则，两者可同时生效。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><b>绑定设备：</b>可按组织架构批量选择需要应用该围栏的设备。</li>
+          <li><b>生效时间段：</b>限定围栏规则的生效时间，避免非目标时段误报。</li>
+          <li><b>启用状态与备注：</b>可临时停用围栏，并填写用途说明便于团队协作；列表支持按名称、类型与启用状态筛选，并可查看各围栏绑定的设备。</li>
+        </ul>
+
+        <h3>7.3 拍照上报记录</h3>
+        <p>集中查看定位终端按围栏策略上报的现场照片，支持按<b>设备名称、上报设备、所属围栏、时间范围</b>筛选。每条记录可查看拍摄时间、位置与点位信息，支持在地图上查看拍摄位置、查看<b>拍摄点位分布</b>、删除记录，以及将当前查询结果导出为 CSV。</p>
+      </section>
+
+      <!-- 08 智慧巡检 -->
+      <section class="chapter" id="inspection">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>08 · Inspection</span>
+        <h2>智慧巡检</h2>
+        <p class="lead">系统核心模块，将「模板 → 计划 → 任务 → 执行 → 分析」形成完整闭环，并支持 AI 智能识别与待办跟踪。</p>
+        <p>智慧巡检在导航下按照「巡检模板、巡检计划、日常巡检、AI 巡检」四组菜单与「待办事项」独立入口组织，列表页通常配备组织树便于按区域筛选。</p>
+
+        <h3 id="ins-template">8.1 巡检模板</h3>
+        <p>巡检模板包含「基础问题库」与「巡检模板」两部分。先在「基础问题库」中维护巡检项（按巡检类如环境卫生 / 行为规范 / 安全管理分组，可配置标准图与描述），再据此创建巡检模板供巡检计划引用。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-item-library.png" alt="基础问题库" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-1</span>基础问题库：按巡检类维护巡检项，支持标准图与描述</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-template.png" alt="巡检模板" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-2</span>巡检模板：配置各场景巡检项（门店基础 / 明星店铺综合 / 陈列展示等）</figcaption>
+        </figure>
+
+        <h3 id="ins-plan">8.2 巡检计划</h3>
+        <p>「巡检计划配置」用于创建巡检计划，设置执行区域 / 场所、巡检方式（在线 / 线下巡检）与循环方式（每日、每周、单次等）。计划下发后会在「巡检任务清单」中自动生成具体任务，可按区域、巡检方式、关联计划、计划状态等条件筛选，并查看任务编号、执行时间与推送状态。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-plan-config.png" alt="巡检计划配置" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-3</span>巡检计划配置：管理巡检计划与循环规则</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-task-list.png" alt="巡检任务清单" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-4</span>巡检任务清单：任务编号、执行时间、计划状态与推送状态</figcaption>
+        </figure>
+
+        <h3 id="ins-daily">8.3 日常巡检</h3>
+        <p>日常巡检提供「在线巡检」与「视频点检」两种方式，并通过左侧组织树按区域筛选。进入项目卡片点击「立即巡检」或「立即点检」即可发起，历史点检结果可在「视频点检记录」中按日期筛选并现场复核。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-online.png" alt="在线巡检" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-5</span>在线巡检：按区域展示待执行巡检的项目卡片</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-spot-check.png" alt="视频点检" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-6</span>视频点检：按项目卡片发起视频点检</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-spot-check-records.png" alt="视频点检记录" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-7</span>视频点检记录：按日期筛选并现场复核历史点检结果</figcaption>
+        </figure>
+
+        <h3 id="ins-ai">8.4 AI 巡检</h3>
+        <p>AI 巡检由「AI 巡检任务」与「AI 分析结果」两部分组成。系统基于 AI 算法自动创建检测任务，并对采集结果进行智能分析，输出分析图片、发现问题数量与合格率。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-ai-task.png" alt="AI 巡检任务" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-8</span>AI 巡检任务：管理智能检测任务清单</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-ai-result.png" alt="AI 分析结果" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-9</span>AI 分析结果：分析图片、发现问题与合格率统计</figcaption>
+        </figure>
+
+        <h3 id="ins-todo">8.5 待办事项</h3>
+        <p>集中处理巡检相关待办，分为「待执行、待整改、待审核、已完成」四类。工作人员根据待办及时处理，确保巡检形成闭环；工作台「待我处理」中的数据也与这里保持联动。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-todos.png" alt="待办事项" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 8-10</span>待办事项：按状态分类处理巡检待办</figcaption>
+        </figure>
+      </section>
+
+      <!-- 09 云广播 -->
+      <section class="chapter" id="broadcast">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>09 · Broadcast</span>
+        <h2>云广播</h2>
+        <p class="lead">通过联网广播设备向各场所下发语音指令，支持实时、定时、事件多种触发方式，并统一管理广播媒体资源。</p>
+        <p>云广播在导航下分为「广播管理」与「广播资源」两部分，左侧提供组织区域树，便于按区域批量下发。</p>
+
+        <h3>9.1 广播管理</h3>
+        <p>「实时广播」支持选择组织 / 目标设备，设置播报方式（媒体库 / 在线朗读 / TTS 合成）后点击「开始广播」，并可随时停止；「定时广播」支持设置日期范围、时间点与音频，可按需启用；「事件广播」可由告警 / AI / 设备事件触发自动广播；「广播记录」用于查看广播历史及成功 / 失败状态。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-broadcast-realtime.png" alt="实时广播" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 9-1</span>实时广播：选择目标设备并立即下发语音</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-broadcast-scheduled.png" alt="定时广播" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 9-2</span>定时广播：设置日期范围、时间点与音频，可按需启用</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-broadcast-event.png" alt="事件广播" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 9-3</span>事件广播：由告警 / AI / 设备事件触发自动广播</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-broadcast-records.png" alt="广播记录" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 9-4</span>广播记录：查看广播历史与成功 / 失败状态</figcaption>
+        </figure>
+        <div class="note">
+          <span class="note-ico"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div><b>提示：</b>「定时广播」可配置每日定时播报、特定时段等例行播报任务；「事件广播」可绑定消防告警、AI 闯入等事件，实现自动响应。</div>
+        </div>
+
+        <h3>9.2 广播资源</h3>
+        <p>「媒体资源库」统一管理广播使用的音频素材，支持按分类管理、上传、录音与 TTS 合成，供各广播任务引用。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/tp-broadcast-media.png" alt="媒体资源库" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 9-5</span>媒体资源库：管理广播音频素材</figcaption>
+        </figure>
+      </section>
+
+      <!-- 10 能耗管理 -->
+      <section class="chapter" id="energy">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>10 · Energy</span>
+        <h2>能耗管理</h2>
+        <p class="lead">围绕电表与配电设备提供能耗监测、异常告警、自动用电计划与远程通断电管控，帮助门店与园区节能降耗、安全用电。</p>
+
+        <h3>10.1 能耗概览</h3>
+        <ul>
+          <li><b>用电趋势：</b>支持按日期范围查看整体用电变化趋势。</li>
+          <li><b>门店用电排名：</b>对比各门店用电情况，快速识别高耗能点位。</li>
+          <li><b>实时用电曲线：</b>选择门店与电表后，查看对应电表的实时用电曲线。</li>
+          <li><b>门店用电明细：</b>按组织路径与日期范围筛选，查看各电表按日统计的用电量、峰值功率与平均功率。</li>
+        </ul>
+
+        <h3>10.2 异常告警</h3>
+        <p>集中展示用电异常告警（如超载、异常波动、电表离线等），支持按<b>告警类型、处理状态、处理人</b>筛选。告警可进行「指派处理」（选择处理人与复核人）、「提交处理结果」，并可在「告警处理详情」抽屉中查看完整信息与处理进度。</p>
+
+        <h3>10.3 用电计划</h3>
+        <p>通过规则自动执行通断电操作，支持按<b>触发方式、状态</b>筛选并查看计划详情：</p>
+        <ul>
+          <li><b>触发方式：</b>定时触发（每天 / 每周 / 一次性，设置执行时间）或事件触发（超载 / 电表离线 / 异常波动）。</li>
+          <li><b>执行动作：</b>通电或断电，例如夜间闭店统一断电、营业前自动通电、超载时立即断电等。</li>
+          <li><b>作用对象：</b>批量选择作用组织 / 门店，并可选具体电表（留空则作用于所选组织的全部电表）；支持查看「作用对象详情」。</li>
+          <li><b>状态管理：</b>计划包含待生效、生效中、已过期、已停用等状态，可编辑、启停并填写备注。</li>
+        </ul>
+
+        <h3>10.4 远程管控</h3>
+        <p>按<b>所属组织路径、通信状态、供电状态</b>筛选电表，对在线电表执行远程「启用」或「断电」。操作前需二次确认并填写操作原因，离线电表不可操作；所有操作都会记录在「操作日志」中，可按操作类型、关键词检索，便于安全审计。</p>
+      </section>
+
+      <!-- 11 人流统计 -->
+      <section class="chapter" id="traffic">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>11 · Traffic</span>
+        <h2>人流统计</h2>
+        <p class="lead">基于客流计数设备汇总进出数据，帮助运营人员评估各点位的客流规模、时段分布与转化表现。</p>
+
+        <h3>11.1 统计概览</h3>
+        <p>支持按<b>应用场景、统计时间</b>查看汇总数据，通过「计数趋势」「点位排名」「进出对比」等图表直观了解客流变化与不同点位之间的差异。</p>
+
+        <h3>11.2 实时统计</h3>
+        <p>可筛选全部点位或指定点位，查看「实时进出曲线（近 24 小时）」与「点位实时列表」，掌握当前各点位的实时进出人数。</p>
+
+        <h3>11.3 统计明细</h3>
+        <p>按<b>计数点位</b>与<b>日期范围</b>查询历史统计明细，用于对账、复盘及报表整理。</p>
+      </section>
+
+      <!-- 12 系统管理 -->
+      <section class="chapter" id="system">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>12 · System</span>
+        <h2>系统管理</h2>
+        <p class="lead">面向管理员的系统基础配置，包括组织架构、企业成员、角色管理、系统日志、企业中心与品牌设置。</p>
+
+        <h3>12.1 组织架构</h3>
+        <p>搭建企业组织架构与层级，是设备、巡检、广播、定位看护与能耗等数据归属的基础。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/organization.png" alt="组织架构" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 12-1</span>组织架构：维护组织层级与区域划分</figcaption>
+        </figure>
+
+        <h3>12.2 企业成员</h3>
+        <p>管理企业内成员账号，为成员分配角色与所属组织；支持添加 / 编辑成员，以及审核成员提交的加入企业申请（可通过或驳回并填写驳回原因）。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/system-member.png" alt="企业成员" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 12-2</span>企业成员：成员列表、角色分配与加入申请审核</figcaption>
+        </figure>
+
+        <h3>12.3 角色管理</h3>
+        <p>管理系统角色及其功能权限，不同角色登录后看到的菜单与操作范围不同。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/system-role.png" alt="角色管理" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 12-3</span>角色管理：配置角色与功能权限</figcaption>
+        </figure>
+
+        <h3>12.4 系统日志</h3>
+        <p>记录系统登录与操作日志，便于安全审计与问题追溯。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/log-management.png" alt="系统日志" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 12-4</span>系统日志：查看登录日志等操作记录</figcaption>
+        </figure>
+
+        <h3>12.5 企业中心</h3>
+        <p>维护企业基础信息与联系人信息，是系统的企业级配置入口。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/company-management.png" alt="企业中心" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 12-5</span>企业中心：企业基础信息与联系人</figcaption>
+        </figure>
+
+        <h3>12.6 品牌设置</h3>
+        <p>自定义系统的品牌元素，包括浏览器标签、登录页与主界面 Logo / 标题，实现品牌个性化展示。</p>
+        <figure class="shot">
+          <div class="shot-frame"><img src="images/brand-settings.png" alt="品牌设置" loading="lazy" /></div>
+          <figcaption><span class="fig-no">图 12-6</span>品牌设置：配置登录页与主界面品牌</figcaption>
+        </figure>
+
+        <div class="note">
+          <span class="note-ico"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div><b>提示：</b>系统管理下部分页面在不同部署版本中的完善程度可能不同，请以实际线上界面与管理员配置为准。</div>
+        </div>
+      </section>
+
+      <!-- 13 常见问题 -->
+      <section class="chapter" id="faq">
+        <span class="eyebrow"><svg class="swirl"><use href="#i-swirl"/></svg>13 · FAQ</span>
+        <h2>常见问题</h2>
+        <p class="lead">汇总日常使用中的高频疑问，点击问题即可展开查看解决方法。</p>
+
+        <div class="faq">
+          <details class="qa">
+            <summary>登录后看不到某些菜单？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>当前账号未开通对应模块权限。请联系系统管理员在「系统管理 → 角色管理」中为您的角色授权，或为您分配合适的角色。</p></div>
+          </details>
+          <details class="qa">
+            <summary>忘记登录密码怎么办？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请联系企业管理员或系统管理员为您重置密码。</p></div>
+          </details>
+          <details class="qa">
+            <summary>中国大陆与亚太入口应该如何选择？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请根据所在地区选择对应入口访问：中国大陆为 https://inspection.grushome.com/ ，亚太地区为 https://inspection-asia.grushome.com/ 。登录后选择所属企业即可进入系统。</p></div>
+          </details>
+          <details class="qa">
+            <summary>视频广场画面无法播放？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请检查设备电源与网络是否正常、设备状态是否为在线；可在画面上尝试切换主 / 子码流。若「视频回放」无法加载录像，请确认该设备已开通云存服务。</p></div>
+          </details>
+          <details class="qa">
+            <summary>设备告警收不到短信？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请前往「告警中心 → 短信通知配置」确认：已添加接收成员并处于启用状态、接收范围覆盖该设备所属区域、剩余短信次数充足（可在「短信套餐」中购买）。</p></div>
+          </details>
+          <details class="qa">
+            <summary>为什么设备无法升级固件？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>仅在线或休眠中且存在新版本的设备可升级，建议先在「设备维护」中执行「固件版本检测」。NVR 子设备不支持在系统内升级，请前往 NVR 设备端操作。</p></div>
+          </details>
+          <details class="qa">
+            <summary>电子围栏没有触发告警？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请确认：围栏处于启用状态、已绑定目标设备、触发规则正确（安全区离开触发 / 危险区进入触发 / 自定义区域按勾选规则）、当前时间在生效时间段内，且设备在线并正常上报定位。</p></div>
+          </details>
+          <details class="qa">
+            <summary>巡检任务如何生成？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>在「巡检计划配置」中创建计划并设置循环方式（每日 / 每周 / 单次等）后，系统会按规则自动下发巡检任务，可在「巡检任务清单」中查看。</p></div>
+          </details>
+          <details class="qa">
+            <summary>AI 分析结果为空？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请确认已为相关设备开通对应的 AI 算法服务（「智能服务商城」），并已创建 AI 巡检任务且设备完成采集。</p></div>
+          </details>
+          <details class="qa">
+            <summary>广播播报失败？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请检查目标广播设备是否在线、所选音频在「媒体资源库」中是否有效，并可在「广播记录」中查看具体失败信息。</p></div>
+          </details>
+          <details class="qa">
+            <summary>用电计划没有生效？<span class="qa-plus" aria-hidden="true"></span></summary>
+            <div class="qa-body"><p>请确认计划已启用、状态为「生效中」、当前时间处于计划周期内，且作用组织与电表选择正确；如为事件触发计划，请确认对应的告警事件已发生。</p></div>
+          </details>
+        </div>
+
+        <div class="note">
+          <span class="note-ico"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div><b>提示：</b>本手册随系统迭代持续更新，如与实际页面存在差异，请以系统实际操作界面为准。</div>
+        </div>
+
+        <!-- 底部深色 CTA -->
+        <div class="cta">
+          <div class="cta-eyebrow">NEED MORE HELP?</div>
+          <h3>还有疑问？欢迎回到系统里实际体验一遍。</h3>
+          <div class="cta-actions">
+            <a class="pill pill-light" href="https://inspection.grushome.com/" target="_blank" rel="noopener">前往中国大陆入口 <svg class="ic" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
+            <a class="pill pill-ghost" href="#login">重新查看登录步骤</a>
+          </div>
+          <svg class="cta-confetti" viewBox="0 0 260 220" fill="none" aria-hidden="true">
+            <path d="M186 34l5.5 12 12 5.5-12 5.5-5.5 12-5.5-12-12-5.5 12-5.5 5.5-12Z" fill="#FFC658"/>
+            <path d="M64 44v22M53 55h22" stroke="#88D1FF" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="216" cy="132" r="11" fill="#BDA9FF"/>
+            <circle cx="96" cy="148" r="7" fill="#FFA1C1"/>
+            <path d="M144 118c10-12 30-3 24 11-5 11-24 10-24-4 0-16 25-21 36-10" stroke="#34A0FF" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M40 118l13 13M53 118l-13 13" stroke="#FFC658" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== 右侧本页目录 ===== -->
+    <aside class="page-toc" aria-label="本页目录">
+      <div class="toc-inner" id="tocInner">
+        <div class="toc-label">本页目录</div>
+        <div class="toc-list" id="pageToc"></div>
       </div>
-    </section>
+    </aside>
+  </div>
 
-    <!-- 系统管理 -->
-    <section class="card" id="system">
-      <h2><span class="num">8</span>系统管理</h2>
-      <p class="lead">面向管理员的系统基础配置，包括角色、组织、成员、日志、企业与品牌设置。</p>
-
-      <h3><span class="dot"></span>8.1 角色管理</h3>
-      <p>管理系统角色及其功能权限，不同角色登录后看到的菜单与操作范围不同。</p>
-      <div class="shot">
-        <span class="numtag">图 8-1 · 角色管理</span>
-        <figure><img src="images/system-role.png" alt="角色管理" /><figcaption>角色管理：配置角色与权限</figcaption></figure>
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand" href="#top">
+          <img class="mark sm" src="../logo.png" alt="智慧巡检管理系统 Logo" loading="lazy" />
+          <span class="brand-name">智慧巡检管理系统</span>
+        </a>
+        <p class="footer-slogan">让每一次巡检，都更智能、更高效。本手册随系统迭代持续更新，仅用于指导系统使用。</p>
       </div>
-
-      <h3><span class="dot"></span>8.2 组织管理</h3>
-      <p>搭建企业组织架构与层级，是设备、巡检、广播等数据归属的基础。</p>
-      <div class="shot">
-        <span class="numtag">图 8-2 · 组织管理</span>
-        <figure><img src="images/organization.png" alt="组织管理" /><figcaption>组织管理：维护组织架构与层级</figcaption></figure>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>本手册</h3>
+          <a href="#intro">系统简介</a>
+          <a href="#login">登录与进入</a>
+          <a href="#video-square">核心模块</a>
+          <a href="#faq">常见问题</a>
+        </div>
+        <div class="footer-col">
+          <h3>支持</h3>
+          <a href="https://inspection.grushome.com/" target="_blank" rel="noopener">中国大陆入口 ↗</a>
+          <a href="https://inspection-asia.grushome.com/" target="_blank" rel="noopener">亚太入口 ↗</a>
+          <a href="mailto:support@smartcloudcon.com">联系我们</a>
+        </div>
       </div>
-
-      <h3><span class="dot"></span>8.3 系统成员</h3>
-      <p>管理企业内成员账号，为成员分配角色与所属组织。</p>
-      <div class="shot">
-        <span class="numtag">图 8-3 · 系统成员</span>
-        <figure><img src="images/system-member.png" alt="系统成员" /><figcaption>系统成员：成员列表与角色分配</figcaption></figure>
-      </div>
-
-      <h3><span class="dot"></span>8.4 日志管理</h3>
-      <p>记录系统登录与操作日志（如登录日志），便于安全审计与追溯。</p>
-      <div class="shot">
-        <span class="numtag">图 8-4 · 日志管理</span>
-        <figure><img src="images/log-management.png" alt="日志管理" /><figcaption>日志管理：查看登录日志等操作记录</figcaption></figure>
-      </div>
-
-      <h3><span class="dot"></span>8.5 企业管理</h3>
-      <p>维护企业基础信息与联系人信息，是系统的企业级配置入口。</p>
-      <div class="shot">
-        <span class="numtag">图 8-5 · 企业管理</span>
-        <figure><img src="images/company-management.png" alt="企业管理" /><figcaption>企业管理：企业基础信息与联系人</figcaption></figure>
-      </div>
-
-      <h3><span class="dot"></span>8.6 品牌设置</h3>
-      <p>自定义系统的品牌元素，包括浏览器标签、登录页与主界面 Logo / 标题，实现品牌个性化展示。</p>
-      <div class="shot">
-        <span class="numtag">图 8-6 · 品牌设置</span>
-        <figure><img src="images/brand-settings.png" alt="品牌设置" /><figcaption>品牌设置：配置登录页与主界面品牌</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- 常见问题 -->
-    <section class="card" id="faq">
-      <h2><span class="num">9</span>常见问题</h2>
-      <table class="kv">
-        <thead><tr><th style="width:38%">问题</th><th>解决方法</th></tr></thead>
-        <tbody>
-          <tr><td>登录后看不到某些菜单？</td><td>当前账号未开通对应模块权限，请联系系统管理员在「角色管理」中授权。</td></tr>
-          <tr><td>忘记登录密码怎么办？</td><td>请联系企业管理员或系统管理员重置密码。</td></tr>
-          <tr><td>设备显示「离线」？</td><td>请检查设备电源与网络连接，确认摄像头在线后再操作；也可在「设备维护」中处理固件升级。</td></tr>
-          <tr><td>巡检任务如何生成？</td><td>在「巡检计划配置」中创建计划并设置循环方式后，系统会按规则自动下发巡检任务。</td></tr>
-          <tr><td>AI 分析结果为空？</td><td>确认已为设备开通对应的 AI 算法服务（智能服务商城），并创建了 AI 巡检任务。</td></tr>
-          <tr><td>广播播报失败？</td><td>请检查目标设备是否在线，以及媒体资源库中音频是否有效。</td></tr>
-        </tbody>
-      </table>
-      <div class="tip info"><b>提示：</b>本手册随系统迭代持续更新，如与实际页面存在差异，请以系统实际操作界面为准。</div>
-    </section>
-
-  </main>
+    </div>
+  </footer>
 </div>
 
-<footer class="footer">
-  <div class="brand">智慧巡检管理系统 · 用户使用手册</div>
-  <div>本手册基于当前最新版本系统编写，配合界面截图，仅用于指导系统使用。</div>
-</footer>
+<!-- ===== 底部贴底舞台（滚动到页面底部时从纸张下方露出） ===== -->
+<div class="footer-stage" id="footerStage">
+  <div class="stage-inner">
+    <div class="footer-scene">
+      <p class="stage-note">南京鹤梦<br>产品部出品</p>
+      <img class="stage-art" src="images/footer-stage.webp" alt="" loading="lazy" decoding="async" />
+      <svg class="stage-arrow" viewBox="0 0 60 88" fill="none" aria-hidden="true">
+        <path d="M20.456 4.2793C15.1548 15.2108 13.3104 29.8001 18.7359 40.9882C25.009 53.7674 43.5767 53.9953 52.0756 46.2942C59.2514 38.7636 53.6695 30.1728 45.6088 29.3758C34.8503 27.4078 24.4212 35.32 19.6459 44.9972C14.255 55.8193 18.7849 66.9188 24.6251 84.0767M37.2443 68.2414L24.6251 84.0767L3.9181 74.9953" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <a class="stage-backtop" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="stage-copyright">© 2017–2026 南京鹤梦信息技术有限公司</p>
+</div>
 
-<a class="back-top" id="backTop" href="#" title="回到顶部">↑</a>
+<!-- ===== 移动端目录 ===== -->
+<div class="overlay" id="menuOverlay" hidden>
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="手册目录">
+    <div class="mobile-menu-head">
+      <span>手册目录</span>
+      <button class="icon-btn" id="menuClose" type="button" aria-label="关闭目录"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="mobile-menu-body" id="mobileNavBody"></div>
+  </div>
+</div>
+
+<!-- ===== 搜索 ===== -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索手册">
+    <div class="search-box">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、功能或问题…" autocomplete="off" />
+      <button class="icon-btn" id="searchClose" type="button" aria-label="关闭搜索"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
 
 <script>
-  // ===== 目录滚动定位（scroll-spy） =====
   (function () {
-    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc ul a'));
-    var sections = [];
-    tocLinks.forEach(function (link) {
-      var id = link.getAttribute('href').slice(1);
-      var sec = document.getElementById(id);
-      if (sec) sections.push({ link: link, sec: sec });
+    var content = document.querySelector('.content');
+    var chapters = Array.prototype.slice.call(content.querySelectorAll('.chapter'));
+    var sidebarLinks = Array.prototype.slice.call(document.querySelectorAll('#sideNav a[href^="#"]'));
+    var progress = document.getElementById('progress');
+    var tocInner = document.getElementById('tocInner');
+    var pageToc = document.getElementById('pageToc');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 为所有 h3 与 FAQ 问题自动补充锚点，供右侧本页目录使用
+    chapters.forEach(function (ch, ci) {
+      Array.prototype.forEach.call(ch.querySelectorAll('h3'), function (h, i) {
+        if (!h.id) h.id = 'sec-' + ci + '-' + i;
+      });
+      Array.prototype.forEach.call(ch.querySelectorAll('.faq details'), function (d, i) {
+        if (!d.id) d.id = 'qa-' + ci + '-' + i;
+      });
     });
 
-    function setActive() {
-      var scrollTop = window.pageYOffset;
-      // 当前活动的 section = 最后一个 top 在滚动线以上的 section
-      var active = sections[0];
-      sections.forEach(function (s) {
-        var top = s.sec.getBoundingClientRect().top + scrollTop - 90; // 留出顶部偏移
-        if (top <= scrollTop) active = s;
+    /* ===== 滚动监听：进度条 + 侧栏高亮 + 本页目录 ===== */
+    var currentChapter = null;
+    var tocItems = [];
+    var ticking = false;
+
+    function tocTargets(chapter) {
+      var list = [];
+      Array.prototype.forEach.call(chapter.querySelectorAll('h3'), function (h) {
+        if (h.closest && h.closest('.cta')) return;
+        list.push({ el: h, title: h.textContent.trim(), lv: 'lv2' });
       });
-      tocLinks.forEach(function (l) { l.classList.remove('active'); });
-      if (active) active.link.classList.add('active');
+      Array.prototype.forEach.call(chapter.querySelectorAll('.faq details'), function (d) {
+        var s = d.querySelector('summary');
+        if (s) list.push({ el: d, title: s.textContent.trim(), lv: 'lv3' });
+      });
+      return list;
     }
 
-    var ticking = false;
+    function renderPageToc(chapter) {
+      if (currentChapter === chapter) return;
+      currentChapter = chapter;
+      pageToc.innerHTML = '';
+      tocItems = [];
+      var heads = tocTargets(chapter);
+      if (!heads.length) {
+        tocInner.classList.add('empty');
+        return;
+      }
+      tocInner.classList.remove('empty');
+      heads.forEach(function (item) {
+        var a = document.createElement('a');
+        a.href = '#' + item.el.id;
+        a.textContent = item.title;
+        if (item.lv === 'lv3') a.className = 'lv3';
+        pageToc.appendChild(a);
+        tocItems.push({ link: a, el: item.el });
+      });
+      updateTocActive();
+    }
+
+    function updateTocActive() {
+      if (!tocItems.length) return;
+      var active = tocItems[0];
+      for (var i = 0; i < tocItems.length; i++) {
+        if (tocItems[i].el.getBoundingClientRect().top <= 130) active = tocItems[i];
+      }
+      tocItems.forEach(function (t) { t.link.classList.toggle('active', t === active); });
+    }
+
+    function setActiveChapter() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollTop / max, 1) : 0) + ')';
+
+      // 当前章节
+      var activeChapter = chapters[0];
+      chapters.forEach(function (ch) {
+        if (ch.getBoundingClientRect().top <= 120) activeChapter = ch;
+      });
+      renderPageToc(activeChapter);
+
+      // 左侧导航高亮：最后一个顶部越过滚动线的链接
+      var activeLink = null;
+      sidebarLinks.forEach(function (link) {
+        var id = link.getAttribute('href').slice(1);
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) activeLink = link;
+      });
+      // 智慧巡检小节激活时，父级章节也弱提示（不重复高亮）
+      sidebarLinks.forEach(function (l) { l.classList.toggle('active', l === activeLink); });
+
+      updateTocActive();
+    }
+
     function onScroll() {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(function () { setActive(); ticking = false; });
+      requestAnimationFrame(function () { setActiveChapter(); ticking = false; });
     }
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    setActive();
+    window.addEventListener('resize', onScroll);
+    setActiveChapter();
 
-    // ===== 回到顶部按钮显隐 =====
-    var backTop = document.getElementById('backTop');
-    window.addEventListener('scroll', function () {
-      if (window.pageYOffset > 300) backTop.classList.add('show');
-      else backTop.classList.remove('show');
-    }, { passive: true });
-
-    // 平滑滚动（借助 scroll-behavior: smooth，这里补充处理 anchor）
-    tocLinks.forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        var id = link.getAttribute('href').slice(1);
-        var el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // 点击目录链接时立即同步高亮
+    sidebarLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        sidebarLinks.forEach(function (l) { l.classList.toggle('active', l === link); });
       });
     });
+
+    /* ===== 复制链接 ===== */
+    function fallbackCopy(text) {
+      var el = document.createElement('textarea');
+      el.value = text;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(el);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = '已复制';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove('copied');
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else {
+          fallbackCopy(text);
+          done();
+        }
+      });
+    });
+
+    /* ===== 移动端目录 ===== */
+    var menuOverlay = document.getElementById('menuOverlay');
+    var menuOpen = document.getElementById('menuOpen');
+    var menuClose = document.getElementById('menuClose');
+    var mobileNavBody = document.getElementById('mobileNavBody');
+    mobileNavBody.innerHTML = document.getElementById('sideNav').innerHTML;
+
+    function openMenu() {
+      menuOverlay.hidden = false;
+      document.body.classList.add('no-scroll');
+      menuClose.focus();
+    }
+    function closeMenu() {
+      menuOverlay.hidden = true;
+      document.body.classList.remove('no-scroll');
+    }
+    menuOpen.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', function (e) {
+      if (e.target === menuOverlay) closeMenu();
+    });
+    mobileNavBody.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (a) closeMenu();
+    });
+
+    /* ===== 搜索 ===== */
+    var searchOverlay = document.getElementById('searchOverlay');
+    var searchOpen = document.getElementById('searchOpen');
+    var searchClose = document.getElementById('searchClose');
+    var searchInput = document.getElementById('searchInput');
+    var searchResults = document.getElementById('searchResults');
+
+    var searchIndex = [];
+    chapters.forEach(function (ch, ci) {
+      var chTitle = ch.querySelector('h2') ? ch.querySelector('h2').textContent.trim() : '';
+      var h2 = ch.querySelector('h2');
+      if (h2) {
+        searchIndex.push({ el: ch, title: chTitle, sub: '章节', no: ('0' + ci).slice(-2) });
+      }
+      Array.prototype.forEach.call(ch.querySelectorAll('h3, .qa summary'), function (el) {
+        if (el.closest && el.closest('.cta')) return;
+        if (el.tagName === 'SUMMARY') {
+          var details = el.closest('details');
+          searchIndex.push({ el: details || el, title: el.textContent.trim(), sub: '常见问题 · ' + chTitle, no: 'FAQ', question: true });
+        } else {
+          searchIndex.push({ el: el, title: el.textContent.trim(), sub: chTitle, no: ('0' + ci).slice(-2) });
+        }
+      });
+    });
+
+    function renderSearch(list, keyword) {
+      searchResults.innerHTML = '';
+      if (!list.length) {
+        var hint = document.createElement('div');
+        hint.className = 'search-hint';
+        hint.textContent = keyword ? '没有找到与「' + keyword + '」相关的内容' : '输入关键词，快速定位章节与功能';
+        searchResults.appendChild(hint);
+        return;
+      }
+      list.slice(0, 14).forEach(function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-item';
+        var no = document.createElement('span');
+        no.className = 'si-no';
+        no.textContent = item.no;
+        var wrap = document.createElement('span');
+        wrap.className = 'si-t';
+        var b = document.createElement('b');
+        b.textContent = item.title;
+        var small = document.createElement('small');
+        small.textContent = item.sub;
+        wrap.appendChild(b);
+        wrap.appendChild(small);
+        btn.appendChild(no);
+        btn.appendChild(wrap);
+        btn.addEventListener('click', function () {
+          closeSearch();
+          if (item.question && item.el && item.el.tagName === 'DETAILS') item.el.open = true;
+          var target = item.el;
+          if (target) {
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            if (history.replaceState) history.replaceState(null, '', '#' + (target.id || ''));
+          }
+        });
+        searchResults.appendChild(btn);
+      });
+    }
+
+    function filterSearch() {
+      var kw = searchInput.value.trim().toLowerCase();
+      if (!kw) {
+        renderSearch(searchIndex.filter(function (i) { return i.sub === '章节'; }), '');
+        return;
+      }
+      var list = searchIndex.filter(function (i) {
+        return (i.title + ' ' + i.sub).toLowerCase().indexOf(kw) !== -1;
+      });
+      renderSearch(list, kw);
+    }
+
+    function openSearch() {
+      searchOverlay.hidden = false;
+      document.body.classList.add('no-scroll');
+      searchInput.value = '';
+      filterSearch();
+      setTimeout(function () { searchInput.focus(); }, 30);
+    }
+    function closeSearch() {
+      searchOverlay.hidden = true;
+      document.body.classList.remove('no-scroll');
+    }
+    searchOpen.addEventListener('click', openSearch);
+    searchClose.addEventListener('click', closeSearch);
+    searchOverlay.addEventListener('click', function (e) {
+      if (e.target === searchOverlay) closeSearch();
+    });
+    searchInput.addEventListener('input', filterSearch);
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var first = searchResults.querySelector('.search-item');
+        if (first) first.click();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!searchOverlay.hidden) closeSearch();
+        else if (!menuOverlay.hidden) closeMenu();
+      }
+      // 按 / 快速打开搜索（输入状态下不触发）
+      if (e.key === '/' && searchOverlay.hidden && menuOverlay.hidden) {
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          openSearch();
+        }
+      }
+    });
+
+    /* ===== 底部贴底舞台：进入视口后贴底 + 错峰上浮 ===== */
+    var footerStage = document.getElementById('footerStage');
+    var siteFooter = document.getElementById('siteFooter');
+    if (footerStage && siteFooter) {
+      if ('IntersectionObserver' in window) {
+        var pinObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              footerStage.classList.add('is-pinned');
+              pinObserver.disconnect();
+            }
+          });
+        }, { rootMargin: '0px 0px 110% 0px', threshold: 0 });
+        pinObserver.observe(siteFooter);
+
+        var viewObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              footerStage.classList.add('is-inview');
+              viewObserver.disconnect();
+            }
+          });
+        }, { rootMargin: '0px 0px 8% 0px', threshold: 1 });
+        viewObserver.observe(siteFooter);
+      } else {
+        footerStage.classList.add('is-pinned', 'is-inview');
+      }
+    }
   })();
 </script>
 </body>
